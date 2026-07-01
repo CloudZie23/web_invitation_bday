@@ -1,9 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apple Garcia's 1st Birthday & Dedication</title>
+  <title>Selavinne Capistrano’s 1st Birthday & Dedication</title>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,1127 +31,2137 @@
       --radius-md: 18px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
+      min-height: 100vh;
       font-family: "Nunito", sans-serif;
       color: var(--plum);
+      background:
+        radial-gradient(circle at top left, rgba(247, 201, 215, 0.6), transparent 34%),
+        radial-gradient(circle at top right, rgba(222, 210, 255, 0.55), transparent 32%),
+        linear-gradient(180deg, #fff7fb 0%, #fff8ec 45%, #f5fbf1 100%);
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .page {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1s ease 0.2s, transform 1s ease 0.2s;
+      pointer-events: none;
+    }
+
+    body.invitation-open .page {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.95) 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(215,184,106,0.45) 0 1.5px, transparent 2.5px);
+      background-size: 82px 82px, 120px 120px;
+      animation: shimmerBackground 14s linear infinite;
+      opacity: 0.55;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
       overflow: hidden;
     }
 
-    /* =============================================
-       LANDING PAGE
-    ============================================= */
-    #landing {
+    /* ============== LANDING SCREEN ============== */
+    .landing-screen {
       position: fixed;
       inset: 0;
       z-index: 100;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
+      padding: 0;
       overflow: hidden;
+      cursor: pointer;
       background:
-        radial-gradient(circle at 18% 22%, rgba(247,201,215,0.72), transparent 36%),
-        radial-gradient(circle at 82% 20%, rgba(222,210,255,0.68), transparent 34%),
-        radial-gradient(circle at 50% 78%, rgba(191,214,184,0.55), transparent 38%),
-        linear-gradient(160deg, #fff0f7 0%, #fff8ec 50%, #f3fbf0 100%);
-      transition: opacity 0.9s ease, transform 0.9s ease;
+        radial-gradient(ellipse at 50% 50%, rgba(255, 245, 220, 0.6), transparent 60%),
+        linear-gradient(180deg, #fdf3f7 0%, #fdf6e8 55%, #f3f9ee 100%);
+      transition: opacity 0.9s ease, transform 0.9s ease, visibility 0s linear 0.9s;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    #landing.hide {
-      opacity: 0;
-      transform: scale(1.04);
-      pointer-events: none;
-    }
-
-    #landing::before {
-      content: "";
+    /* blurred, zoomed copy of the same photo � fills the margins so the
+       edge colors match exactly and the picture melts into the page */
+    .landing-photo-bg {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.18);
+      filter: blur(38px) saturate(1.08) brightness(1.02);
+      z-index: 0;
       pointer-events: none;
-      background-image:
-        radial-gradient(circle, rgba(255,255,255,0.95) 0 2px, transparent 3px),
-        radial-gradient(circle, rgba(215,184,106,0.5)  0 1.5px, transparent 2.5px);
-      background-size: 72px 72px, 110px 110px;
-      animation: shimmerBg 13s linear infinite;
+      user-select: none;
+      animation: landingBgDrift 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes landingBgDrift {
+      0%   { transform: scale(1.18) translate(0, 0); }
+      100% { transform: scale(1.28) translate(-2.5%, 1.5%); }
+    }
+
+    /* static landing photo � show the whole poster, never cropped */
+    .landing-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ===== living themed accents, drift in the blended margins ===== */
+    .landing-decor {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* twinkling sparkles */
+    .ld-sparkle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 12px rgba(255, 224, 150, 0.9);
+      animation: sparkleFloat linear infinite;
+    }
+
+    .ld-sparkle:nth-child(1) { left: 6%;  top: 24%; animation-duration: 7s;  animation-delay: 0s; }
+    .ld-sparkle:nth-child(2) { left: 12%; top: 68%; animation-duration: 9s;  animation-delay: 1.2s; }
+    .ld-sparkle:nth-child(3) { left: 90%; top: 20%; animation-duration: 8s;  animation-delay: 2s; }
+    .ld-sparkle:nth-child(4) { left: 94%; top: 60%; animation-duration: 10s; animation-delay: 0.6s; }
+    .ld-sparkle:nth-child(5) { left: 50%; top: 8%;  animation-duration: 11s; animation-delay: 1.6s; }
+    .ld-sparkle:nth-child(6) { left: 48%; top: 92%; animation-duration: 9.5s; animation-delay: 2.4s; }
+
+    /* fluttering butterflies parked in the margins */
+    .ld-butterfly {
+      position: absolute;
+      width: clamp(34px, 6vw, 54px);
+      aspect-ratio: 1.2 / 1;
+      filter: drop-shadow(0 6px 10px rgba(201, 107, 145, 0.28));
+      animation: butterflyHover 3.6s ease-in-out infinite;
+    }
+
+    .ld-butterfly svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform-origin: center;
+      animation: wingFlutter 0.7s ease-in-out infinite alternate;
+    }
+
+    .ld-butterfly.bf1 { top: 14%; left: 7%;  animation-duration: 3.8s; }
+    .ld-butterfly.bf2 { bottom: 18%; right: 8%; animation-duration: 4.4s; animation-delay: 0.6s; }
+    .ld-butterfly.bf3 { top: 52%; left: 4%;  animation-duration: 4s;   animation-delay: 1.2s; width: clamp(26px, 4.5vw, 40px); opacity: 0.9; }
+
+    /* petals drifting down through the empty space */
+    .ld-petal {
+      position: absolute;
+      top: -6%;
+      width: 14px;
+      height: 14px;
+      border-radius: 78% 12% 78% 12%;
+      background: radial-gradient(circle at 30% 28%, #fff, #f4a0bd 78%);
+      opacity: 0;
+      animation: ldPetalFall linear infinite;
+    }
+
+    .ld-petal:nth-child(10) { left: 8%;  animation-duration: 11s; animation-delay: 0s;   background: radial-gradient(circle at 30% 28%, #fff, #f4a0bd 78%); }
+    .ld-petal:nth-child(11) { left: 22%; animation-duration: 14s; animation-delay: 2.5s; background: radial-gradient(circle at 30% 28%, #fff, #c9b3e6 78%); }
+    .ld-petal:nth-child(12) { left: 84%; animation-duration: 12s; animation-delay: 1.5s; background: radial-gradient(circle at 30% 28%, #fff, #fde79a 80%); }
+    .ld-petal:nth-child(13) { left: 92%; animation-duration: 15s; animation-delay: 4s;   background: radial-gradient(circle at 30% 28%, #fff, #bfd6b8 80%); }
+    .ld-petal:nth-child(14) { left: 3%;  animation-duration: 13s; animation-delay: 3.2s; background: radial-gradient(circle at 30% 28%, #fff, #f4a0bd 78%); }
+
+    @keyframes ldPetalFall {
+      0% { transform: translateY(-6vh) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.85; }
+      100% { transform: translateY(108vh) rotate(340deg); opacity: 0; }
+    }
+
+    body.invitation-open .landing-screen {
+      opacity: 0;
+      transform: translateY(-30px) scale(0.98);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .landing-title {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+      padding-top: clamp(6px, 2vw, 18px);
+    }
+
+    .title-you-are {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: clamp(2.6rem, 11vw, 6rem);
+      color: #b08a4d;
+      letter-spacing: 0.06em;
+      line-height: 0.95;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(176, 138, 77, 0.18);
+    }
+
+    .title-invited {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: clamp(3.6rem, 16vw, 8.4rem);
+      color: #6e4f8f;
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-top: -0.05em;
+      text-shadow: 0 4px 16px rgba(110, 79, 143, 0.18);
+    }
+
+    /* ===== tap-to-open envelope (image), perched butterfly ===== */
+    .envelope-btn {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: clamp(180px, min(54vw, 32vh), 360px);
+      aspect-ratio: 220 / 170;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      z-index: 4;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+
+    .envelope-btn:hover,
+    .envelope-btn:focus-visible {
+      transform: translate(-50%, -50%) scale(1.05);
+      outline: none;
+    }
+
+    .envelope-btn:focus-visible {
+      filter: drop-shadow(0 0 0 4px rgba(201, 107, 145, 0.5));
+    }
+
+    .envelope-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 16px 24px rgba(120, 90, 80, 0.32));
+      animation: envFloat 4.6s ease-in-out infinite;
+    }
+
+    .butterfly-img {
+      position: absolute;
+      top: -28%;
+      right: -14%;
+      width: 46%;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 8px 12px rgba(201, 107, 145, 0.28));
+      transform-origin: center;
+      animation: envButterfly 3.4s ease-in-out infinite;
+    }
+
+    /* opening: the sealed letter lifts away and the butterfly flutters off */
+    .landing-screen.opening .envelope-btn {
+      transform: translate(-50%, -118%) scale(0.94);
+      opacity: 0;
+    }
+
+    .landing-screen.opening .envelope-img {
+      animation: none;
+    }
+
+    .landing-screen.opening .butterfly-img {
+      animation: envButterflyOff 0.9s ease-out forwards;
+    }
+
+    .landing-screen.opening .tap-hint {
+      animation: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    @keyframes envFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50%      { transform: translateY(-9px) rotate(1deg); }
+    }
+
+    @keyframes envButterfly {
+      0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+      50%      { transform: translate(-4px, -8px) rotate(5deg); }
+    }
+
+    @keyframes envButterflyOff {
+      0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(72px, -132px) rotate(24deg); opacity: 0; }
+    }
+
+    .tap-hint {
+      position: relative;
+      z-index: 3;
+      margin-bottom: clamp(28px, 7vh, 70px);
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(6px);
+      font-family: "Nunito", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: clamp(0.72rem, 1.8vw, 0.86rem);
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+      animation: hintPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes butterflyHover {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(-4px, -8px) rotate(6deg); }
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* short / landscape viewports: keep the envelope from crowding the title */
+    @media (max-height: 620px) {
+      .envelope-btn { top: 58%; width: clamp(150px, 30vh, 280px); }
+      .tap-hint { margin-bottom: clamp(14px, 4vh, 40px); }
+    }
+    /* ============== END LANDING SCREEN ============== */
+
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .music-toggle {
+      position: fixed;
+      right: clamp(14px, 3vw, 24px);
+      bottom: clamp(14px, 3vw, 24px);
+      z-index: 60;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: linear-gradient(135deg, #c96b91, #a987d8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(201, 107, 145, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.8);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease;
+    }
+
+    body.invitation-open .music-toggle {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .music-toggle:hover {
+      box-shadow: 0 16px 32px rgba(201, 107, 145, 0.4);
+    }
+
+    .music-toggle .music-icon {
+      animation: musicBob 1.6s ease-in-out infinite;
+    }
+
+    .music-toggle.muted .music-icon {
+      animation: none;
       opacity: 0.6;
     }
 
-    .petal {
-      position: absolute;
-      opacity: 0;
-      animation: petalDrift linear infinite;
-      pointer-events: none;
+    @keyframes musicBob {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-3px) rotate(4deg); }
     }
-    .petal:nth-child(1) { left:  4%; font-size: 1.6rem; animation-duration:  9s; animation-delay: 0s;   }
-    .petal:nth-child(2) { left: 16%; font-size: 1.3rem; animation-duration: 11s; animation-delay: 1.2s; }
-    .petal:nth-child(3) { left: 32%; font-size: 1.8rem; animation-duration:  8s; animation-delay: 2.5s; }
-    .petal:nth-child(4) { left: 54%; font-size: 1.4rem; animation-duration: 13s; animation-delay: 0.8s; }
-    .petal:nth-child(5) { left: 70%; font-size: 1.7rem; animation-duration: 10s; animation-delay: 3.1s; }
-    .petal:nth-child(6) { left: 88%; font-size: 1.5rem; animation-duration: 12s; animation-delay: 1.8s; }
-
-    .l-sparkle {
-      position: absolute;
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.95);
-      box-shadow: 0 0 12px rgba(255,220,140,0.9);
-      animation: sparkleFloat linear infinite;
-      pointer-events: none;
-    }
-    .l-sparkle:nth-child(1) { left:  9%; top: 28%; animation-duration:  6s; animation-delay: 0s;   }
-    .l-sparkle:nth-child(2) { left: 25%; top: 68%; animation-duration:  8s; animation-delay: 1s;   }
-    .l-sparkle:nth-child(3) { left: 74%; top: 20%; animation-duration:  7s; animation-delay: 2s;   }
-    .l-sparkle:nth-child(4) { left: 88%; top: 58%; animation-duration:  9s; animation-delay: 0.4s; }
-    .l-sparkle:nth-child(5) { left: 50%; top: 14%; animation-duration: 10s; animation-delay: 1.6s; }
-
-    /* ---- Landing inner ---- */
-    .landing-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 0 16px;
-      width: 100%;
-      max-width: 820px;
-    }
-
-    .landing-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 999px;
-      background: rgba(255,230,238,0.92);
-      border: 1px solid rgba(215,184,106,0.32);
-      color: var(--rose);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      box-shadow: 0 6px 18px rgba(201,107,145,0.13);
-      margin-bottom: 14px;
-    }
-
-    .landing-invited {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(3rem, 10.5vw, 7.8rem);
-      font-weight: 700;
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .landing-invited .you-are {
-      display: block;
-      color: var(--gold);
-      text-shadow: 0 4px 18px rgba(215,184,106,0.35);
-    }
-    .landing-invited .invited {
-      display: block;
-      color: #805276;
-      text-shadow: 0 4px 22px rgba(109,82,120,0.22);
-    }
-
-    .landing-name {
-      font-family: "Parisienne", cursive;
-      font-size: clamp(2rem, 6.5vw, 4.8rem);
-      font-weight: 400;
-      color: var(--rose);
-      line-height: 1.15;
-      text-shadow: 0 6px 22px rgba(201,107,145,0.2);
-      margin-bottom: 4px;
-    }
-
-    .landing-headline {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1rem, 2.8vw, 1.75rem);
-      color: #805276;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .landing-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 22px;
-      color: rgba(201,107,145,0.6);
-      font-size: 1.1rem;
-      letter-spacing: 0.22em;
-    }
-    .landing-divider::before,
-    .landing-divider::after {
-      content: "";
-      display: block;
-      width: clamp(30px, 7vw, 70px);
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201,107,145,0.45), transparent);
-    }
-
-    /* =============================================
-       ENVELOPE ROW + FLOWER BOUQUETS
-    ============================================= */
-    .envelope-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: clamp(6px, 2vw, 18px);
-      width: 100%;
-    }
-
-    /* ---- Side flower bouquets ---- */
-    .side-flowers {
-      position: relative;
-      flex-shrink: 0;
-      width:  clamp(110px, 20vw, 200px);
-      height: clamp(160px, 28vw, 280px);
-    }
-
-    /*
-      FIX: Each stem is absolutely positioned from the bottom.
-      We render: bloom on top, then the green stem bar below it,
-      by using a plain <div> structure instead of ::before for the stem.
-      The .flower-stem is a flex column: bloom emoji on top, stem div below.
-    */
-    .flower-stem {
-      position: absolute;
-      bottom: 0;
-      display: flex;
-      flex-direction: column;   /* bloom on top → stem bar → ground */
-      align-items: center;
-      animation: stemSway 4s ease-in-out infinite;
-    }
-
-    /* The bloom sits at the TOP of the flex column */
-    .flower-stem .bloom {
-      font-size: var(--bloom-size, 2.8rem);
-      line-height: 1;
-      display: block;
-      filter: drop-shadow(0 6px 10px rgba(201,107,145,0.28));
-      animation: bloomSway 4s ease-in-out infinite;
-      /* ensure bloom renders correctly, not rotated */
-      transform: none;
-    }
-
-    /* The green stem bar sits BELOW the bloom */
-    .flower-stem .stem-bar {
-      width: 3px;
-      height: var(--stem-h, 80px);
-      background: linear-gradient(180deg, var(--sage-dark), #a8c9a0);
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-
-    /* Leaf attached to the side of the stem */
-    .flower-stem .leaf {
-      position: absolute;
-      font-size: var(--leaf-size, 1.1rem);
-      /* place leaf partway up the stem from the bottom */
-      bottom: var(--leaf-b, 28px);
-      animation: leafWiggle 3.5s ease-in-out infinite;
-    }
-
-    /* LEFT bouquet stems */
-    .side-flowers.left .s1 {
-      left: 0; bottom: 0;
-      --stem-h:     clamp(70px,  12vw, 130px);
-      --bloom-size: clamp(2.2rem, 4.5vw, 3.8rem);
-      --leaf-size:  1.1rem;
-      --leaf-b:     clamp(22px, 4vw, 44px);
-      animation-delay: 0s;
-    }
-    .side-flowers.left .s2 {
-      left: clamp(34px, 6.5vw, 70px); bottom: 0;
-      --stem-h:     clamp(100px, 18vw, 190px);
-      --bloom-size: clamp(2.8rem, 5.5vw, 5rem);
-      --leaf-size:  1.3rem;
-      --leaf-b:     clamp(34px, 6vw, 68px);
-      animation-delay: 0.55s;
-    }
-    .side-flowers.left .s3 {
-      left: clamp(68px, 13vw, 140px); bottom: 0;
-      --stem-h:     clamp(58px,  10vw, 110px);
-      --bloom-size: clamp(2rem,   4vw,  3.4rem);
-      --leaf-size:  1rem;
-      --leaf-b:     clamp(18px, 3.5vw, 36px);
-      animation-delay: 1.1s;
-    }
-
-    /* RIGHT bouquet stems (mirrored) */
-    .side-flowers.right .s1 {
-      right: 0; bottom: 0;
-      --stem-h:     clamp(70px,  12vw, 130px);
-      --bloom-size: clamp(2.2rem, 4.5vw, 3.8rem);
-      --leaf-size:  1.1rem;
-      --leaf-b:     clamp(22px, 4vw, 44px);
-      animation-delay: 0.3s;
-    }
-    .side-flowers.right .s2 {
-      right: clamp(34px, 6.5vw, 70px); bottom: 0;
-      --stem-h:     clamp(100px, 18vw, 190px);
-      --bloom-size: clamp(2.8rem, 5.5vw, 5rem);
-      --leaf-size:  1.3rem;
-      --leaf-b:     clamp(34px, 6vw, 68px);
-      animation-delay: 0.85s;
-    }
-    .side-flowers.right .s3 {
-      right: clamp(68px, 13vw, 140px); bottom: 0;
-      --stem-h:     clamp(58px,  10vw, 110px);
-      --bloom-size: clamp(2rem,   4vw,  3.4rem);
-      --leaf-size:  1rem;
-      --leaf-b:     clamp(18px, 3.5vw, 36px);
-      animation-delay: 1.4s;
-    }
-
-    .side-flowers.left  .leaf { right: -12px; }
-    .side-flowers.right .leaf { left:  -12px; }
-
-    .ground-blooms {
-      position: absolute;
-      bottom: -2px;
-      display: flex;
-      gap: 3px;
-      font-size: clamp(0.85rem, 1.6vw, 1.2rem);
-      pointer-events: none;
-    }
-    .side-flowers.left  .ground-blooms { left:  0; }
-    .side-flowers.right .ground-blooms { right: 0; }
-
-    /* ---- Envelope button ---- */
-    .envelope-cta {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-      flex-shrink: 0;
-    }
-
-    .envelope-wrap {
-      position: relative;
-      width: clamp(140px, 26vw, 200px);
-      filter: drop-shadow(0 16px 30px rgba(109,82,120,0.22));
-      animation: envelopeFloat 3.6s ease-in-out infinite;
-      transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), filter 0.28s ease;
-    }
-
-    .envelope-cta:hover .envelope-wrap,
-    .envelope-cta:focus .envelope-wrap {
-      transform: scale(1.08) translateY(-8px);
-      filter: drop-shadow(0 22px 38px rgba(201,107,145,0.32));
-    }
-
-    .env-body {
-      width: 100%;
-      aspect-ratio: 1.54 / 1;
-      border-radius: 8px 8px 14px 14px;
-      background: linear-gradient(165deg, #f8f0e8 0%, #ede0d4 100%);
-      position: relative;
-      box-shadow:
-        inset 0 2px 0 rgba(255,255,255,0.6),
-        inset 0 -2px 4px rgba(109,82,120,0.08);
-      overflow: hidden;
-    }
-
-    .env-body::after {
-      content: "";
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 48%) left  / 50% 100% no-repeat,
-        linear-gradient(225deg, rgba(255,255,255,0.16) 0%, transparent 48%) right / 50% 100% no-repeat;
-    }
-
-    .env-flap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 52%;
-      background: linear-gradient(170deg, #efe3d8 0%, #e0d0c4 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-radius: 8px 8px 0 0;
-      transform-origin: top center;
-      transition: transform 0.5s cubic-bezier(0.34,1.4,0.64,1);
-    }
-
-    .envelope-cta:hover .env-flap,
-    .envelope-cta:focus .env-flap { transform: rotateX(160deg); }
-
-    .env-letter {
-      position: absolute;
-      bottom: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 72%; height: 60%;
-      background: linear-gradient(180deg, #fff8f0, #ffeef6);
-      border-radius: 4px 4px 0 0;
-      box-shadow: 0 -4px 10px rgba(109,82,120,0.1);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem;
-      transition: transform 0.5s cubic-bezier(0.34,1.4,0.64,1);
-    }
-
-    .envelope-cta:hover .env-letter,
-    .envelope-cta:focus .env-letter { transform: translateX(-50%) translateY(-22%); }
-
-    .env-seal {
-      position: absolute;
-      bottom: -16px; left: 50%;
-      transform: translateX(-50%);
-      width: clamp(38px, 7vw, 54px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 36%, #c96b91, #7e2d4e);
-      box-shadow: 0 4px 14px rgba(126,45,78,0.35), inset 0 2px 4px rgba(255,255,255,0.2);
-      display: grid; place-items: center;
-      font-size: clamp(13px, 2.4vw, 19px);
-      z-index: 2;
-    }
-
-    .env-butterfly {
-      position: absolute;
-      top: -30px; right: -12px;
-      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-      animation: wingBounce 1.9s ease-in-out infinite;
-      filter: drop-shadow(0 4px 8px rgba(201,107,145,0.25));
-    }
-
-    .envelope-label-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      margin-top: 26px;
-    }
-
-    .envelope-label {
-      font-family: "Parisienne", cursive;
-      font-size: clamp(1.05rem, 2.6vw, 1.55rem);
-      color: var(--plum);
-      letter-spacing: 0.04em;
-      animation: labelPulse 2.4s ease-in-out infinite;
-    }
-
-    .envelope-hint {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      color: rgba(109,82,120,0.5);
-      font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-    }
-    .envelope-hint .arrow { font-size: 0.95rem; animation: arrowBounce 1.3s ease-in-out infinite; }
-
-    /* =============================================
-       MAIN CONTENT
-    ============================================= */
-    #main-content { display: none; }
-    #main-content.revealed { display: block; }
-
-    body.unlocked {
-      overflow-y: auto;
-      background:
-        radial-gradient(circle at top left,  rgba(247,201,215,0.6),  transparent 34%),
-        radial-gradient(circle at top right, rgba(222,210,255,0.55), transparent 32%),
-        linear-gradient(180deg, #fff7fb 0%, #fff8ec 45%, #f5fbf1 100%);
-    }
-
-    body.unlocked::before {
-      content: "";
-      position: fixed; inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(circle, rgba(255,255,255,0.95) 0 2px, transparent 3px),
-        radial-gradient(circle, rgba(215,184,106,0.45) 0 1.5px, transparent 2.5px);
-      background-size: 82px 82px, 120px 120px;
-      animation: shimmerBg 14s linear infinite;
-      opacity: 0.55;
-      z-index: 0;
-    }
-
-    .floating-layer {
-      position: fixed; inset: 0;
-      pointer-events: none; z-index: 2; overflow: hidden;
-      display: none;
-    }
-    body.unlocked .floating-layer { display: block; }
 
     .sparkle {
       position: absolute;
-      width: 8px; height: 8px; border-radius: 50%;
-      background: rgba(255,255,255,0.95);
-      box-shadow: 0 0 14px rgba(255,224,150,0.9);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 14px rgba(255, 224, 150, 0.9);
       animation: sparkleFloat linear infinite;
     }
-    .sparkle:nth-child(1) { left:  8%; top: 22%; animation-duration:  7s; animation-delay: 0s;   }
-    .sparkle:nth-child(2) { left: 20%; top: 72%; animation-duration:  9s; animation-delay: 1s;   }
-    .sparkle:nth-child(3) { left: 78%; top: 18%; animation-duration:  8s; animation-delay: 2s;   }
+
+    .sparkle:nth-child(1) { left: 8%; top: 22%; animation-duration: 7s; animation-delay: 0s; }
+    .sparkle:nth-child(2) { left: 20%; top: 72%; animation-duration: 9s; animation-delay: 1s; }
+    .sparkle:nth-child(3) { left: 78%; top: 18%; animation-duration: 8s; animation-delay: 2s; }
     .sparkle:nth-child(4) { left: 90%; top: 62%; animation-duration: 10s; animation-delay: 0.5s; }
     .sparkle:nth-child(5) { left: 48%; top: 42%; animation-duration: 11s; animation-delay: 1.5s; }
 
     .butterfly {
-      position: absolute; width: 28px; height: 22px;
-      animation: butterflyDrift linear infinite; opacity: 0.75;
+      position: absolute;
+      width: clamp(34px, 5vw, 48px);
+      aspect-ratio: 1.2 / 1;
+      animation: butterflyDrift linear infinite;
+      opacity: 0.85;
+      filter: drop-shadow(0 6px 10px rgba(201, 107, 145, 0.25));
     }
-    .butterfly::before, .butterfly::after {
-      content: ""; position: absolute; top: 2px; width: 15px; height: 20px;
-      background: linear-gradient(145deg, #ffe0ee, #cdbfff);
-      border-radius: 70% 40% 70% 40%;
-      box-shadow: 0 0 10px rgba(255,255,255,0.8);
-      animation: wingFlutter 0.75s ease-in-out infinite alternate;
+
+    .butterfly svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      animation: wingFlutter 0.7s ease-in-out infinite alternate;
+      transform-origin: center;
     }
-    .butterfly::before { left: 0; transform-origin: right center; }
-    .butterfly::after  { right: 0; transform: scaleX(-1); transform-origin: left center; }
-    .butterfly span    { position: absolute; left: 13px; top: 5px; width: 3px; height: 15px; border-radius: 999px; background: rgba(109,82,120,0.55); }
-    .butterfly.one   { top: 18%; left: -40px; animation-duration: 18s; animation-delay: 1s;  }
-    .butterfly.two   { top: 56%; left: -60px; animation-duration: 24s; animation-delay: 5s;  transform: scale(0.85); }
-    .butterfly.three { top: 78%; left: -50px; animation-duration: 20s; animation-delay: 8s;  transform: scale(0.65); }
 
-    .page { position: relative; z-index: 1; overflow: hidden; }
-    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .butterfly.one {
+      top: 18%;
+      left: -60px;
+      animation-duration: 18s;
+      animation-delay: 1s;
+    }
 
-    /* ---- Hero ---- */
+    .butterfly.two {
+      top: 56%;
+      left: -70px;
+      animation-duration: 24s;
+      animation-delay: 5s;
+      width: clamp(28px, 4vw, 40px);
+    }
+
+    .butterfly.three {
+      top: 78%;
+      left: -60px;
+      animation-duration: 20s;
+      animation-delay: 8s;
+      width: clamp(22px, 3.4vw, 32px);
+      opacity: 0.7;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
     .hero {
-      position: relative; min-height: 100vh;
-      display: flex; align-items: center;
-      padding: 80px 0 70px; isolation: isolate;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0 70px;
+      isolation: isolate;
     }
+
     .hero::before {
-      content: ""; position: absolute; inset: 0;
+      content: "";
+      position: absolute;
+      inset: 0;
       background:
         radial-gradient(circle at 50% 18%, rgba(255,255,255,0.78), transparent 24%),
-        radial-gradient(circle at 18% 75%, rgba(191,214,184,0.35), transparent 28%),
-        radial-gradient(circle at 82% 70%, rgba(247,201,215,0.42), transparent 30%);
+        radial-gradient(circle at 18% 75%, rgba(191, 214, 184, 0.35), transparent 28%),
+        radial-gradient(circle at 82% 70%, rgba(247, 201, 215, 0.42), transparent 30%);
       z-index: -2;
     }
+
     .hero::after {
-      content: ""; position: absolute; inset: auto -10% -130px -10%; height: 330px;
+      content: "";
+      position: absolute;
+      inset: auto -10% -130px -10%;
+      height: 330px;
       background:
-        radial-gradient(ellipse at 14% 75%, rgba(191,214,184,0.85), transparent 42%),
-        radial-gradient(ellipse at 38% 78%, rgba(247,201,215,0.82), transparent 36%),
-        radial-gradient(ellipse at 66% 82%, rgba(222,210,255,0.84), transparent 40%),
-        radial-gradient(ellipse at 88% 76%, rgba(255,248,236,0.95), transparent 42%);
-      filter: blur(4px); z-index: -1;
+        radial-gradient(ellipse at 14% 75%, rgba(191, 214, 184, 0.85), transparent 42%),
+        radial-gradient(ellipse at 38% 78%, rgba(247, 201, 215, 0.82), transparent 36%),
+        radial-gradient(ellipse at 66% 82%, rgba(222, 210, 255, 0.84), transparent 40%),
+        radial-gradient(ellipse at 88% 76%, rgba(255, 248, 236, 0.95), transparent 42%);
+      filter: blur(4px);
+      z-index: -1;
     }
 
     .hero-card {
-      position: relative; max-width: 870px; margin: 0 auto; text-align: center;
-      padding: clamp(34px,6vw,76px) clamp(22px,5vw,68px);
-      border: 1px solid rgba(255,255,255,0.72);
-      border-radius: clamp(28px,5vw,58px);
+      position: relative;
+      max-width: 870px;
+      margin: 0 auto;
+      text-align: center;
+      padding: clamp(34px, 6vw, 76px) clamp(22px, 5vw, 68px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: clamp(28px, 5vw, 58px);
       background:
         linear-gradient(135deg, rgba(255,255,255,0.82), rgba(255,248,236,0.72)),
-        radial-gradient(circle at 15% 20%, rgba(247,201,215,0.35), transparent 28%),
-        radial-gradient(circle at 86% 16%, rgba(222,210,255,0.35), transparent 26%);
-      box-shadow: var(--shadow); backdrop-filter: blur(16px); overflow: hidden;
+        radial-gradient(circle at 15% 20%, rgba(247, 201, 215, 0.35), transparent 28%),
+        radial-gradient(circle at 86% 16%, rgba(222, 210, 255, 0.35), transparent 26%);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
     }
-    .hero-card::before, .hero-card::after {
-      content: "✿"; position: absolute;
-      font-size: clamp(76px,12vw,138px); line-height: 1;
-      color: rgba(247,201,215,0.32);
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "✿";
+      position: absolute;
+      font-size: clamp(76px, 12vw, 138px);
+      line-height: 1;
+      color: rgba(247, 201, 215, 0.32);
       animation: flowerSway 5s ease-in-out infinite;
     }
-    .hero-card::before { left: -18px; top: -20px; }
-    .hero-card::after  { right: -14px; bottom: -28px; color: rgba(191,214,184,0.36); animation-delay: 1.4s; }
+
+    .hero-card::before {
+      left: -18px;
+      top: -20px;
+    }
+
+    .hero-card::after {
+      right: -14px;
+      bottom: -28px;
+      color: rgba(191, 214, 184, 0.36);
+      animation-delay: 1.4s;
+    }
 
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 9px 16px; border-radius: 999px;
-      background: rgba(255,230,238,0.95); border: 1px solid rgba(215,184,106,0.28);
-      color: var(--rose); font-size: 0.9rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      margin-bottom: 18px; box-shadow: 0 8px 20px rgba(201,107,145,0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 230, 238, 0.95);
+      border: 1px solid rgba(215, 184, 106, 0.28);
+      color: var(--rose);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(201, 107, 145, 0.12);
     }
 
     .hero h1 {
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.7rem,8vw,6.4rem); line-height: 0.96;
-      color: #805276; letter-spacing: -0.04em; margin-bottom: 18px; text-wrap: balance;
+      font-size: clamp(2.7rem, 8vw, 6.4rem);
+      line-height: 0.96;
+      color: #805276;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+      text-wrap: balance;
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "lnum" 1, "onum" 0;
     }
+
     .hero h1 span {
-      display: block; font-family: "Parisienne", cursive; color: var(--rose);
-      font-size: clamp(3.25rem,9vw,7.2rem); font-weight: 400; margin-bottom: 4px;
-      text-shadow: 0 8px 24px rgba(201,107,145,0.16);
+      display: block;
+      font-family: "Parisienne", cursive;
+      color: var(--rose);
+      font-size: clamp(3.25rem, 9vw, 7.2rem);
+      font-weight: 400;
+      margin-bottom: 4px;
+      text-shadow: 0 8px 24px rgba(201, 107, 145, 0.16);
     }
 
     .hero-subtitle {
-      max-width: 650px; margin: 0 auto 30px;
-      font-size: clamp(1.1rem,2.5vw,1.4rem); line-height: 1.7;
-      color: rgba(109,82,120,0.82);
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      line-height: 1.7;
+      color: rgba(109, 82, 120, 0.82);
     }
 
-    .hero-actions { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 10px; min-height: 52px; padding: 14px 24px;
-      border: 0; border-radius: 999px; cursor: pointer;
-      font-weight: 800; letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
-    .btn-primary { color: #fff; background: linear-gradient(135deg,#c96b91,#a987d8); box-shadow: 0 16px 30px rgba(201,107,145,0.28); }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 38px rgba(201,107,145,0.34); }
-    .btn-secondary { color: var(--rose); background: rgba(255,255,255,0.74); border: 1px solid rgba(201,107,145,0.18); box-shadow: var(--soft-shadow); }
 
-    .section { position: relative; padding: clamp(64px,9vw,112px) 0; }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, #c96b91, #a987d8);
+      box-shadow: 0 16px 30px rgba(201, 107, 145, 0.28);
+    }
 
-    .section-title { text-align: center; margin-bottom: 38px; }
-    .section-title .script { display: block; font-family: "Parisienne",cursive; font-size: clamp(2.2rem,5vw,4rem); color: var(--rose); margin-bottom: 4px; }
-    .section-title h2 { font-family: "Cormorant Garamond",serif; font-size: clamp(2.1rem,5vw,4rem); color: #805276; letter-spacing: -0.03em; line-height: 1; }
-    .section-title p  { max-width: 650px; margin: 16px auto 0; font-size: 1.05rem; line-height: 1.8; color: rgba(109,82,120,0.76); }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 38px rgba(201, 107, 145, 0.34);
+    }
 
-    .details-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .btn-secondary {
+      color: var(--rose);
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(201, 107, 145, 0.18);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(64px, 9vw, 112px) 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title .script {
+      display: block;
+      font-family: "Parisienne", cursive;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+
+    .section-title h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      color: #805276;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .section-title p {
+      max-width: 650px;
+      margin: 16px auto 0;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(109, 82, 120, 0.76);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
 
     .detail-card {
-      position: relative; min-height: 190px; padding: 26px 20px;
+      position: relative;
+      min-height: 190px;
+      padding: 26px 20px;
       border-radius: var(--radius-lg);
       background:
         linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,248,236,0.78)),
-        radial-gradient(circle at top right, rgba(247,201,215,0.24), transparent 36%);
+        radial-gradient(circle at top right, rgba(247, 201, 215, 0.24), transparent 36%);
       border: 1px solid rgba(255,255,255,0.85);
-      box-shadow: var(--soft-shadow); text-align: center; overflow: hidden;
+      box-shadow: var(--soft-shadow);
+      text-align: center;
+      overflow: hidden;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .detail-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-    .detail-card::after { content: "✦"; position: absolute; top: 16px; right: 18px; color: rgba(215,184,106,0.55); animation: twinkle 2.2s ease-in-out infinite; }
-    .detail-icon { width: 66px; height: 66px; display: grid; place-items: center; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(145deg,#ffe6ee,#eee8ff); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.9), 0 12px 20px rgba(201,107,145,0.12); font-size: 1.85rem; }
-    .detail-card h3 { font-family: "Cormorant Garamond",serif; font-size: 1.45rem; color: #805276; margin-bottom: 8px; }
-    .detail-card p  { color: rgba(109,82,120,0.78); line-height: 1.5; font-weight: 700; }
 
-    .story-wrap { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 28px; align-items: center; }
+    .detail-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
 
-    .fairy-panel, .message-card, .photo-card, .countdown-card, .rsvp-card {
+    .detail-card::after {
+      content: "✦";
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      color: rgba(215, 184, 106, 0.55);
+      animation: twinkle 2.2s ease-in-out infinite;
+    }
+
+    .detail-icon {
+      width: 66px;
+      height: 66px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffe6ee, #eee8ff);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.9), 0 12px 20px rgba(201, 107, 145, 0.12);
+      font-size: 1.85rem;
+    }
+
+    .detail-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem;
+      color: #805276;
+      margin-bottom: 8px;
+    }
+
+    .detail-card p {
+      color: rgba(109, 82, 120, 0.78);
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .story-wrap {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .fairy-panel,
+    .message-card,
+    .photo-card,
+    .countdown-card,
+    .rsvp-card,
+    .map-card {
       border-radius: var(--radius-xl);
       background:
-        linear-gradient(145deg,rgba(255,255,255,0.88),rgba(255,248,236,0.76)),
-        radial-gradient(circle at 15% 10%,rgba(247,201,215,0.28),transparent 28%),
-        radial-gradient(circle at 85% 80%,rgba(191,214,184,0.28),transparent 30%);
-      border: 1px solid rgba(255,255,255,0.82);
-      box-shadow: var(--shadow); backdrop-filter: blur(14px);
+        linear-gradient(145deg, rgba(255,255,255,0.88), rgba(255,248,236,0.76)),
+        radial-gradient(circle at 15% 10%, rgba(247, 201, 215, 0.28), transparent 28%),
+        radial-gradient(circle at 85% 80%, rgba(191, 214, 184, 0.28), transparent 30%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
     }
 
-    .fairy-panel { min-height: 390px; position: relative; overflow: hidden; display: grid; place-items: center; padding: 24px; }
+    .map-card {
+      padding: clamp(20px, 4vw, 34px);
+      text-align: center;
+    }
 
-    .fairy-circle {
-      position: relative; width: min(280px,74vw); aspect-ratio: 1; border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 42%,rgba(255,255,255,0.95) 0 18%,transparent 19%),
-        radial-gradient(circle at 35% 36%,rgba(247,201,215,0.85),transparent 22%),
-        radial-gradient(circle at 66% 36%,rgba(222,210,255,0.86),transparent 23%),
-        radial-gradient(circle at 50% 60%,rgba(191,214,184,0.75),transparent 34%),
-        linear-gradient(145deg,#fff4fa,#f3eeff);
-      box-shadow: inset 0 0 0 12px rgba(255,255,255,0.45), 0 24px 45px rgba(109,82,120,0.16);
+    .map-card iframe {
+      width: 100%;
+      height: clamp(280px, 46vw, 420px);
+      display: block;
+      border: 0;
+      border-radius: var(--radius-lg);
+      margin-bottom: 22px;
+    }
+
+    .map-address {
+      color: rgba(109, 82, 120, 0.78);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .fairy-panel {
+      min-height: 390px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .bloom-scene {
+      position: relative;
+      width: min(320px, 78vw);
+      aspect-ratio: 1;
+      filter: drop-shadow(0 24px 32px rgba(109, 82, 120, 0.14));
       animation: gentleFloat 5s ease-in-out infinite;
     }
-    .fairy-circle::before { content:"🧚‍♀️"; position:absolute; inset:0; display:grid; place-items:center; font-size:5rem; filter:drop-shadow(0 14px 20px rgba(201,107,145,0.18)); }
-    .fairy-circle::after  { content:"✿ ✧ ❀ ✦ ✿"; position:absolute; left:50%; bottom:-38px; width:max-content; transform:translateX(-50%); color:rgba(201,107,145,0.75); font-size:2rem; letter-spacing:0.18em; }
 
-    .message-card { padding: clamp(28px,5vw,48px); }
-    .message-card h3 { font-family:"Cormorant Garamond",serif; color:#805276; font-size:clamp(2rem,4vw,3.2rem); line-height:1.04; margin-bottom:18px; }
-    .message-card p  { font-size:1.08rem; line-height:1.9; color:rgba(109,82,120,0.82); margin-bottom:18px; }
-    .blessing-note   { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:999px; background:rgba(255,230,238,0.72); color:var(--rose); font-weight:800; box-shadow:0 10px 22px rgba(201,107,145,0.1); }
+    .bloom-scene svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
-    .photo-section-inner { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; }
-    .photo-card { position:relative; padding:clamp(24px,5vw,42px); min-height:500px; display:grid; place-items:center; overflow:hidden; }
-    .photo-frame {
-      position:relative; width:min(360px,76vw); aspect-ratio:4/5;
-      border-radius:48% 48% 32px 32px;
-      background:linear-gradient(180deg,rgba(255,255,255,0.96),rgba(255,230,238,0.58)),radial-gradient(circle at center,rgba(222,210,255,0.3),transparent 55%);
-      border:12px solid rgba(255,255,255,0.82); box-shadow:0 22px 46px rgba(109,82,120,0.18);
-      display:grid; place-items:center; text-align:center; padding:28px; overflow:hidden;
+    .float-butterfly {
+      transform-origin: center;
+      animation: butterflyHover 3.6s ease-in-out infinite;
     }
-    .photo-frame::before { content:""; position:absolute; inset:16px; border:1px dashed rgba(201,107,145,0.42); border-radius:inherit; }
-    .photo-frame::after  { content:"✿ ❀ ✿"; position:absolute; bottom:16px; color:rgba(201,107,145,0.7); font-size:1.55rem; letter-spacing:0.16em; }
-    .photo-placeholder { position:relative; z-index:1; }
-    .photo-placeholder .camera { font-size:3.8rem; display:block; margin-bottom:10px; }
-    .photo-placeholder strong  { display:block; font-family:"Cormorant Garamond",serif; font-size:2rem; color:#805276; margin-bottom:8px; }
-    .photo-placeholder span    { display:block; color:rgba(109,82,120,0.68); line-height:1.5; }
-    .flower-corner { position:absolute; font-size:4.6rem; opacity:0.75; filter:drop-shadow(0 10px 14px rgba(201,107,145,0.12)); animation:flowerSway 4.8s ease-in-out infinite; }
-    .flower-corner.top-left     { top:16px;  left:18px;  }
-    .flower-corner.bottom-right { bottom:12px; right:18px; animation-delay:1s; }
-    .photo-copy h3 { font-family:"Parisienne",cursive; color:var(--rose); font-size:clamp(3rem,7vw,5.2rem); font-weight:400; line-height:1; margin-bottom:18px; }
-    .photo-copy p  { font-size:1.1rem; line-height:1.9; color:rgba(109,82,120,0.8); }
 
-    .countdown-card { position:relative; padding:clamp(28px,5vw,48px); overflow:hidden; }
-    .countdown-card::before { content:""; position:absolute; width:220px; height:220px; border-radius:50%; top:-96px; right:-62px; background:radial-gradient(circle,rgba(215,184,106,0.24),transparent 70%); animation:glowPulse 3.8s ease-in-out infinite; }
-    .countdown-grid { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; z-index:1; }
-    .time-box { min-height:145px; display:grid; place-items:center; text-align:center; padding:18px 12px; border-radius:28px; background:linear-gradient(180deg,rgba(255,255,255,0.88),rgba(255,230,238,0.52)); border:1px solid rgba(255,255,255,0.86); box-shadow:0 12px 28px rgba(109,82,120,0.12); }
-    .time-box strong { display:block; font-family:"Cormorant Garamond",serif; font-size:clamp(2.25rem,6vw,4.2rem); color:#805276; line-height:1; }
-    .time-box span   { display:block; margin-top:8px; color:var(--rose); font-weight:800; letter-spacing:0.1em; text-transform:uppercase; font-size:0.78rem; }
-    .countdown-note  { position:relative; z-index:1; text-align:center; margin-top:22px; color:rgba(109,82,120,0.72); line-height:1.7; }
+    .float-petal {
+      animation: petalDrift 6s ease-in-out infinite;
+    }
 
-    .rsvp-wrap { display:grid; grid-template-columns:0.9fr 1.1fr; gap:30px; align-items:stretch; }
-    .rsvp-intro { padding:clamp(28px,5vw,46px); border-radius:var(--radius-xl); background:linear-gradient(145deg,rgba(255,230,238,0.8),rgba(238,232,255,0.72)),radial-gradient(circle at bottom left,rgba(191,214,184,0.5),transparent 35%); box-shadow:var(--shadow); min-height:100%; display:flex; flex-direction:column; justify-content:center; }
-    .rsvp-intro h3 { font-family:"Cormorant Garamond",serif; font-size:clamp(2.2rem,5vw,4rem); color:#805276; line-height:1; margin-bottom:18px; }
-    .rsvp-intro p  { color:rgba(109,82,120,0.82); line-height:1.8; font-size:1.05rem; }
-    .rsvp-card { padding:clamp(24px,4vw,38px); }
-    .form-group { margin-bottom:18px; }
-    label { display:block; font-weight:800; color:#805276; margin-bottom:8px; }
-    input, textarea { width:100%; border:1px solid rgba(201,107,145,0.16); background:rgba(255,255,255,0.76); color:var(--plum); border-radius:18px; padding:15px 16px; outline:none; transition:border 0.2s ease,box-shadow 0.2s ease,background 0.2s ease; }
-    textarea { min-height:126px; resize:vertical; }
-    input:focus, textarea:focus { border-color:rgba(201,107,145,0.45); box-shadow:0 0 0 4px rgba(247,201,215,0.28); background:#fff; }
-    .submit-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:8px; }
-    .form-message { color:var(--sage-dark); font-weight:800; opacity:0; transform:translateY(6px); transition:opacity 0.25s ease,transform 0.25s ease; }
-    .form-message.show { opacity:1; transform:translateY(0); }
-
-    .footer { position:relative; padding:46px 20px 54px; text-align:center; background:linear-gradient(180deg,transparent,rgba(255,230,238,0.64)),radial-gradient(circle at center,rgba(222,210,255,0.4),transparent 46%); }
-    .footer p { font-family:"Cormorant Garamond",serif; font-size:clamp(1.6rem,4vw,2.6rem); color:#805276; margin-bottom:12px; }
-    .footer-decor { color:var(--rose); font-size:1.4rem; letter-spacing:0.32em; animation:gentleFloat 4s ease-in-out infinite; }
-
-    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.8s ease,transform 0.8s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-
-    /* =============================================
-       KEYFRAMES
-    ============================================= */
-    @keyframes shimmerBg {
-      from { background-position: 0 0, 0 0; }
-      to   { background-position: 82px 82px, -120px 120px; }
-    }
-    @keyframes sparkleFloat {
-      0%,100% { transform:translateY(0) scale(0.8); opacity:0.3; }
-      45%      { transform:translateY(-34px) scale(1.25); opacity:1; }
-    }
-    @keyframes butterflyDrift {
-      0%   { transform:translateX(-80px) translateY(0) rotate(0deg); }
-      35%  { transform:translateX(38vw) translateY(-38px) rotate(8deg); }
-      70%  { transform:translateX(72vw) translateY(24px) rotate(-5deg); }
-      100% { transform:translateX(calc(100vw + 90px)) translateY(-22px) rotate(4deg); }
-    }
-    @keyframes wingFlutter {
-      from { transform:rotateY(0deg) rotate(8deg); }
-      to   { transform:rotateY(42deg) rotate(-6deg); }
-    }
-    @keyframes flowerSway {
-      0%,100% { transform:rotate(-3deg) translateY(0); }
-      50%      { transform:rotate(4deg) translateY(-8px); }
-    }
-    @keyframes gentleFloat {
-      0%,100% { transform:translateY(0); }
-      50%      { transform:translateY(-12px); }
-    }
-    @keyframes twinkle {
-      0%,100% { opacity:0.35; transform:scale(0.8) rotate(0deg); }
-      50%      { opacity:1; transform:scale(1.2) rotate(18deg); }
-    }
-    @keyframes glowPulse {
-      0%,100% { opacity:0.45; transform:scale(1); }
-      50%      { opacity:0.9; transform:scale(1.12); }
-    }
-    @keyframes envelopeFloat {
-      0%,100% { transform:translateY(0) rotate(-1deg); }
-      50%      { transform:translateY(-10px) rotate(1deg); }
-    }
-    @keyframes wingBounce {
-      0%,100% { transform:rotate(-12deg) translateY(0); }
-      50%      { transform:rotate(8deg) translateY(-6px); }
-    }
-    @keyframes labelPulse {
-      0%,100% { opacity:0.78; }
-      50%      { opacity:1; }
-    }
-    @keyframes arrowBounce {
-      0%,100% { transform:translateY(0); }
-      50%      { transform:translateY(6px); }
-    }
     @keyframes petalDrift {
-      0%   { transform:translateY(-10vh) rotate(0deg) translateX(0); opacity:0; }
-      10%  { opacity:0.85; }
-      90%  { opacity:0.7; }
-      100% { transform:translateY(110vh) rotate(360deg) translateX(40px); opacity:0; }
-    }
-    @keyframes stemSway {
-      0%,100% { transform:rotate(-2deg); }
-      50%      { transform:rotate(2.5deg); }
-    }
-    @keyframes bloomSway {
-      0%,100% { transform:rotate(3deg) scale(1); }
-      50%      { transform:rotate(-3deg) scale(1.06); }
-    }
-    @keyframes leafWiggle {
-      0%,100% { transform:rotate(-8deg); }
-      50%      { transform:rotate(5deg); }
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(6deg); }
     }
 
-    /* =============================================
-       RESPONSIVE
-    ============================================= */
+    .message-card {
+      padding: clamp(28px, 5vw, 48px);
+    }
+
+    .message-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      color: #805276;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.04;
+      margin-bottom: 18px;
+    }
+
+    .message-card p {
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: rgba(109, 82, 120, 0.82);
+      margin-bottom: 18px;
+    }
+
+    .blessing-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255,230,238,0.72);
+      color: var(--rose);
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(201,107,145,0.1);
+    }
+
+    .photo-section-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .photo-card {
+      position: relative;
+      padding: clamp(24px, 5vw, 42px);
+      min-height: 500px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: min(360px, 76vw);
+      aspect-ratio: 4 / 5;
+      border-radius: 48% 48% 32px 32px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,230,238,0.58)),
+        radial-gradient(circle at center, rgba(222,210,255,0.3), transparent 55%);
+      border: 12px solid rgba(255,255,255,0.82);
+      box-shadow: 0 22px 46px rgba(109,82,120,0.18);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px dashed rgba(201,107,145,0.42);
+      border-radius: inherit;
+    }
+
+    .photo-frame::after {
+      content: "✿ ❀ ✿";
+      position: absolute;
+      bottom: 16px;
+      color: rgba(201,107,145,0.7);
+      font-size: 1.55rem;
+      letter-spacing: 0.16em;
+    }
+
+    .photo-placeholder {
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-placeholder .camera {
+      font-size: 3.8rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .photo-placeholder strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      color: #805276;
+      margin-bottom: 8px;
+    }
+
+    .photo-placeholder span {
+      display: block;
+      color: rgba(109,82,120,0.68);
+      line-height: 1.5;
+    }
+
+    .flower-corner {
+      position: absolute;
+      font-size: 4.6rem;
+      opacity: 0.75;
+      filter: drop-shadow(0 10px 14px rgba(201,107,145,0.12));
+      animation: flowerSway 4.8s ease-in-out infinite;
+    }
+
+    .flower-corner.top-left { top: 16px; left: 18px; }
+    .flower-corner.bottom-right { bottom: 12px; right: 18px; animation-delay: 1s; }
+
+    .photo-copy h3 {
+      font-family: "Parisienne", cursive;
+      color: var(--rose);
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .photo-copy p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: rgba(109, 82, 120, 0.8);
+    }
+
+    .countdown-card {
+      position: relative;
+      padding: clamp(28px, 5vw, 48px);
+      overflow: hidden;
+    }
+
+    .countdown-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      top: -96px;
+      right: -62px;
+      background: radial-gradient(circle, rgba(215,184,106,0.24), transparent 70%);
+      animation: glowPulse 3.8s ease-in-out infinite;
+    }
+
+    .countdown-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      z-index: 1;
+    }
+
+    .time-box {
+      min-height: 145px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,230,238,0.52));
+      border: 1px solid rgba(255,255,255,0.86);
+      box-shadow: 0 12px 28px rgba(109,82,120,0.12);
+    }
+
+    .time-box strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.25rem, 6vw, 4.2rem);
+      color: #805276;
+      line-height: 1;
+    }
+
+    .time-box span {
+      display: block;
+      margin-top: 8px;
+      color: var(--rose);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .countdown-note {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-top: 22px;
+      color: rgba(109,82,120,0.72);
+      line-height: 1.7;
+    }
+
+    .rsvp-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .rsvp-intro {
+      padding: clamp(28px, 5vw, 46px);
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(145deg, rgba(255,230,238,0.8), rgba(238,232,255,0.72)),
+        radial-gradient(circle at bottom left, rgba(191,214,184,0.5), transparent 35%);
+      box-shadow: var(--shadow);
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .rsvp-intro h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      color: #805276;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .rsvp-intro p {
+      color: rgba(109,82,120,0.82);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .rsvp-card {
+      padding: clamp(24px, 4vw, 38px);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .guest-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .guest-row input {
+      flex: 1;
+    }
+
+    .guest-remove-btn {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(201, 107, 145, 0.24);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--rose);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .guest-remove-btn:hover {
+      background: rgba(247, 201, 215, 0.5);
+      transform: scale(1.05);
+    }
+
+    .add-guest-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 10px 18px;
+      border: 1px dashed rgba(201, 107, 145, 0.4);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+      color: var(--rose);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .add-guest-btn:hover {
+      background: rgba(247, 201, 215, 0.35);
+      transform: translateY(-2px);
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      color: #805276;
+      margin-bottom: 8px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(201, 107, 145, 0.16);
+      background: rgba(255,255,255,0.76);
+      color: var(--plum);
+      border-radius: 18px;
+      padding: 15px 16px;
+      outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    textarea {
+      min-height: 126px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(201, 107, 145, 0.45);
+      box-shadow: 0 0 0 4px rgba(247, 201, 215, 0.28);
+      background: #fff;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .form-message {
+      color: var(--sage-dark);
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .form-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      position: relative;
+      padding: 46px 20px 54px;
+      text-align: center;
+      background:
+        linear-gradient(180deg, transparent, rgba(255,230,238,0.64)),
+        radial-gradient(circle at center, rgba(222,210,255,0.4), transparent 46%);
+    }
+
+    .footer p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      color: #805276;
+      margin-bottom: 12px;
+    }
+
+    .footer-decor {
+      color: var(--rose);
+      font-size: 1.4rem;
+      letter-spacing: 0.32em;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes shimmerBackground {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 82px 82px, -120px 120px; }
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.3;
+      }
+      45% {
+        transform: translateY(-34px) scale(1.25);
+        opacity: 1;
+      }
+    }
+
+    @keyframes butterflyDrift {
+      0% {
+        transform: translateX(-80px) translateY(0) rotate(0deg);
+      }
+      35% {
+        transform: translateX(38vw) translateY(-38px) rotate(8deg);
+      }
+      70% {
+        transform: translateX(72vw) translateY(24px) rotate(-5deg);
+      }
+      100% {
+        transform: translateX(calc(100vw + 90px)) translateY(-22px) rotate(4deg);
+      }
+    }
+
+    @keyframes wingFlutter {
+      from { transform: perspective(160px) rotateY(0deg) scale(1); }
+      to { transform: perspective(160px) rotateY(45deg) scale(0.95); }
+    }
+
+    @keyframes flowerSway {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-8px); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.12); }
+    }
+
     @media (max-width: 920px) {
-      .details-grid { grid-template-columns:repeat(2,1fr); }
-      .story-wrap, .photo-section-inner, .rsvp-wrap { grid-template-columns:1fr; }
-      .photo-copy { text-align:center; }
+      .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story-wrap,
+      .photo-section-inner,
+      .rsvp-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-copy {
+        text-align: center;
+      }
     }
 
     @media (max-width: 640px) {
-      .container { width:min(100% - 24px, 1120px); }
-      .hero { padding:54px 0 46px; min-height:94vh; }
-      .hero-card { border-radius:32px; }
-      .eyebrow { font-size:0.76rem; letter-spacing:0.09em; }
-      .btn { width:100%; }
-      .details-grid, .countdown-grid { grid-template-columns:1fr; }
-      .detail-card { min-height:auto; }
-      .time-box { min-height:112px; }
-      .fairy-panel { min-height:320px; }
-      .photo-card { min-height:410px; }
-      .flower-corner { font-size:3.2rem; }
-      .submit-row .btn { width:100%; }
-      .side-flowers {
-        width:  clamp(80px, 18vw, 120px);
-        height: clamp(120px, 22vw, 170px);
+      .container {
+        width: min(100% - 24px, 1120px);
       }
-      .side-flowers.left .s3,
-      .side-flowers.right .s3 { display: none; }
+
+      .hero {
+        padding: 54px 0 46px;
+        min-height: 94vh;
+      }
+
+      .hero-card {
+        border-radius: 32px;
+      }
+
+      .eyebrow {
+        font-size: 0.76rem;
+        letter-spacing: 0.09em;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .details-grid,
+      .countdown-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-card {
+        min-height: auto;
+      }
+
+      .time-box {
+        min-height: 112px;
+      }
+
+      .fairy-panel {
+        min-height: 320px;
+      }
+
+      .photo-card {
+        min-height: 410px;
+      }
+
+      .flower-corner {
+        font-size: 3.2rem;
+      }
+
+      .submit-row .btn {
+        width: 100%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration:0.001ms !important;
-        animation-iteration-count:1 !important;
-        scroll-behavior:auto !important;
-        transition-duration:0.001ms !important;
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
       }
-      .reveal { opacity:1; transform:none; }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
 
-<body>
+<body class="locked">
+  <section class="landing-screen" id="landingScreen" role="button" tabindex="0" aria-label="Tap anywhere to open the invitation">
+    <img class="landing-photo-bg" src="landingpagephoto2.jpg" alt="" aria-hidden="true" />
 
-  <!-- =============================================
-       LANDING PAGE
-  ============================================= -->
-  <div id="landing" role="region" aria-label="Invitation cover">
+    <div class="landing-decor" aria-hidden="true">
+      <!-- sparkles (children 1-6) -->
+      <span class="ld-sparkle"></span>
+      <span class="ld-sparkle"></span>
+      <span class="ld-sparkle"></span>
+      <span class="ld-sparkle"></span>
+      <span class="ld-sparkle"></span>
+      <span class="ld-sparkle"></span>
 
-    <div class="petal" aria-hidden="true">🌸</div>
-    <div class="petal" aria-hidden="true">🌼</div>
-    <div class="petal" aria-hidden="true">🌸</div>
-    <div class="petal" aria-hidden="true">🌺</div>
-    <div class="petal" aria-hidden="true">🌷</div>
-    <div class="petal" aria-hidden="true">🌼</div>
+      <!-- butterflies (children 7-9) -->
+      <span class="ld-butterfly bf1">
+        <svg viewBox="0 0 64 54" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 32 27 Q 6 4 2 22 Q 0 38 18 40 Q 26 36 32 27 Z" fill="#f7c0d2"/>
+          <path d="M 32 28 Q 12 46 6 36 Q 4 50 22 50 Q 28 44 32 32 Z" fill="#ec84a6"/>
+          <path d="M 32 27 Q 58 4 62 22 Q 64 38 46 40 Q 38 36 32 27 Z" fill="#f7c0d2"/>
+          <path d="M 32 28 Q 52 46 58 36 Q 60 50 42 50 Q 36 44 32 32 Z" fill="#ec84a6"/>
+          <circle cx="14" cy="22" r="3" fill="#fff4f8" opacity="0.85"/>
+          <circle cx="50" cy="22" r="3" fill="#fff4f8" opacity="0.85"/>
+          <ellipse cx="32" cy="28" rx="2" ry="13" fill="#4a2a38"/>
+          <path d="M 32 14 Q 28 6 24 3" stroke="#4a2a38" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M 32 14 Q 36 6 40 3" stroke="#4a2a38" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="ld-butterfly bf2">
+        <svg viewBox="0 0 64 54" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 32 27 Q 6 4 2 22 Q 0 38 18 40 Q 26 36 32 27 Z" fill="#d8c5ee"/>
+          <path d="M 32 28 Q 12 46 6 36 Q 4 50 22 50 Q 28 44 32 32 Z" fill="#b89cd8"/>
+          <path d="M 32 27 Q 58 4 62 22 Q 64 38 46 40 Q 38 36 32 27 Z" fill="#d8c5ee"/>
+          <path d="M 32 28 Q 52 46 58 36 Q 60 50 42 50 Q 36 44 32 32 Z" fill="#b89cd8"/>
+          <circle cx="14" cy="22" r="3" fill="#fff" opacity="0.85"/>
+          <circle cx="50" cy="22" r="3" fill="#fff" opacity="0.85"/>
+          <ellipse cx="32" cy="28" rx="2" ry="13" fill="#3a2b48"/>
+          <path d="M 32 14 Q 28 6 24 3" stroke="#3a2b48" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M 32 14 Q 36 6 40 3" stroke="#3a2b48" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="ld-butterfly bf3">
+        <svg viewBox="0 0 64 54" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 32 27 Q 6 4 2 22 Q 0 38 18 40 Q 26 36 32 27 Z" fill="#fde79a"/>
+          <path d="M 32 28 Q 12 46 6 36 Q 4 50 22 50 Q 28 44 32 32 Z" fill="#f4a771"/>
+          <path d="M 32 27 Q 58 4 62 22 Q 64 38 46 40 Q 38 36 32 27 Z" fill="#fde79a"/>
+          <path d="M 32 28 Q 52 46 58 36 Q 60 50 42 50 Q 36 44 32 32 Z" fill="#f4a771"/>
+          <circle cx="14" cy="22" r="3" fill="#fffaf0" opacity="0.85"/>
+          <circle cx="50" cy="22" r="3" fill="#fffaf0" opacity="0.85"/>
+          <ellipse cx="32" cy="28" rx="2" ry="13" fill="#5a3a28"/>
+          <path d="M 32 14 Q 28 6 24 3" stroke="#5a3a28" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M 32 14 Q 36 6 40 3" stroke="#5a3a28" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
 
-    <div class="l-sparkle" aria-hidden="true"></div>
-    <div class="l-sparkle" aria-hidden="true"></div>
-    <div class="l-sparkle" aria-hidden="true"></div>
-    <div class="l-sparkle" aria-hidden="true"></div>
-    <div class="l-sparkle" aria-hidden="true"></div>
+      <!-- drifting petals (children 10-14) -->
+      <span class="ld-petal"></span>
+      <span class="ld-petal"></span>
+      <span class="ld-petal"></span>
+      <span class="ld-petal"></span>
+      <span class="ld-petal"></span>
+    </div>
 
-    <div class="landing-inner">
+    <img class="landing-photo" src="landingpagephoto2.jpg" alt="Selavinne Capistrano's 1st Birthday & Dedication invitation" />
 
-      <div class="landing-eyebrow" aria-hidden="true">✦ Fairy Flowers ✦</div>
+    <!-- Tap-to-open envelope with a perched butterfly (hand-built SVG art) -->
+    <button class="envelope-btn" id="envelopeBtn" type="button" aria-label="Tap the envelope to open the invitation">
+      <svg class="envelope-img" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f1e3db"/>
+            <stop offset="1" stop-color="#dcc5ba"/>
+          </linearGradient>
+          <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f5e9e2"/>
+            <stop offset="1" stop-color="#e4d0c6"/>
+          </linearGradient>
+          <radialGradient id="envSeal" cx="0.4" cy="0.35" r="0.78">
+            <stop offset="0" stop-color="#c25b71"/>
+            <stop offset="0.55" stop-color="#9a3450"/>
+            <stop offset="1" stop-color="#6d2237"/>
+          </radialGradient>
+        </defs>
 
-      <h1 class="landing-invited" aria-label="You are invited">
-        <span class="you-are">You Are</span>
-        <span class="invited">Invited</span>
-      </h1>
+        <!-- body -->
+        <path d="M 14 30 Q 12 21 22 21 L 198 21 Q 208 21 207 31 L 208 140 Q 208 149 198 149 L 21 149 Q 11 149 12 139 Z"
+              fill="url(#envBody)" stroke="#c3a598" stroke-width="1.4" stroke-opacity="0.45"/>
 
-      <p class="landing-name">Apple Garcia</p>
-      <p class="landing-headline">1st Birthday &amp; Dedication</p>
+        <!-- painterly shading -->
+        <path d="M 26 122 Q 100 100 202 132 L 202 148 L 22 148 Z" fill="#d3b8ac" opacity="0.35"/>
+        <ellipse cx="62" cy="58" rx="42" ry="26" fill="#f8ede6" opacity="0.35"/>
 
-      <div class="landing-divider" aria-hidden="true">✿ ❀ ✿</div>
+        <!-- lower seams -->
+        <path d="M 110 96 L 16 146" stroke="#bfa093" stroke-width="1.3" stroke-opacity="0.4" fill="none"/>
+        <path d="M 110 96 L 204 146" stroke="#bfa093" stroke-width="1.3" stroke-opacity="0.4" fill="none"/>
 
-      <!-- Envelope + big side flowers -->
-      <div class="envelope-row">
+        <!-- flap -->
+        <path d="M 13 26 L 207 26 L 110 99 Z" fill="url(#envFlap)" stroke="#c3a598" stroke-width="1.2" stroke-opacity="0.4"/>
+        <path d="M 30 31 L 190 31 L 110 89 Z" fill="#f9f0ea" opacity="0.28"/>
 
-        <!-- LEFT bouquet: bloom on top, stem-bar below, leaf to the side -->
-        <div class="side-flowers left" aria-hidden="true">
-          <div class="flower-stem s1">
-            <span class="bloom">🌷</span>
-            <div class="stem-bar"></div>
-            <span class="leaf">🍃</span>
-          </div>
-          <div class="flower-stem s2">
-            <span class="bloom">🌸</span>
-            <div class="stem-bar"></div>
-            <span class="leaf">🍃</span>
-          </div>
-          <div class="flower-stem s3">
-            <span class="bloom">🌼</span>
-            <div class="stem-bar"></div>
-            <span class="leaf">🍃</span>
-          </div>
-          <div class="ground-blooms">🌿🌱🌿</div>
-        </div>
+        <!-- wax seal -->
+        <g transform="translate(110 98)">
+          <ellipse cx="0" cy="5" rx="22" ry="19" fill="#5c1d30" opacity="0.25"/>
+          <circle r="19" fill="url(#envSeal)"/>
+          <circle r="19" fill="none" stroke="#5f1e33" stroke-width="1.4" stroke-opacity="0.55"/>
+          <circle r="14.5" fill="none" stroke="#dd8399" stroke-width="1" stroke-opacity="0.45" stroke-dasharray="2 2.4"/>
+          <g stroke="#d27f95" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.9">
+            <path d="M 0 9 L 0 -8"/>
+            <path d="M 0 3 Q -7 0 -8 -7"/>
+            <path d="M 0 -2 Q 7 -4 8 -11"/>
+            <path d="M 0 -6 Q -5 -9 -6 -14"/>
+          </g>
+        </g>
+      </svg>
 
-        <!-- Envelope -->
-        <button class="envelope-cta" id="openInvitation" aria-label="Open invitation">
-          <div class="envelope-wrap">
-            <div class="env-butterfly" aria-hidden="true">🦋</div>
-            <div class="env-body">
-              <div class="env-flap"></div>
-              <div class="env-letter">🌸</div>
-              <div class="env-seal">✿</div>
-            </div>
-          </div>
-        </button>
+      <svg class="butterfly-img" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bfFore" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7b3ca"/>
+            <stop offset="0.55" stop-color="#f087a9"/>
+            <stop offset="1" stop-color="#e86f97"/>
+          </linearGradient>
+          <linearGradient id="bfHind" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbd0de"/>
+            <stop offset="1" stop-color="#f295b4"/>
+          </linearGradient>
+        </defs>
 
-        <!-- RIGHT bouquet -->
-        <div class="side-flowers right" aria-hidden="true">
-          <div class="flower-stem s1">
-            <span class="bloom">🌺</span>
-            <div class="stem-bar"></div>
-            <span class="leaf">🍃</span>
-          </div>
-          <div class="flower-stem s2">
-            <span class="bloom">🌸</span>
-            <div class="stem-bar"></div>
-            <span class="leaf">🍃</span>
-          </div>
-          <div class="flower-stem s3">
-            <span class="bloom">🌼</span>
-            <div class="stem-bar"></div>
-            <span class="leaf">🍃</span>
-          </div>
-          <div class="ground-blooms">🌿🌱🌿</div>
-        </div>
+        <!-- hind wing -->
+        <path d="M 116 92 C 150 78 188 92 190 120 C 191 146 172 160 146 158 C 124 156 110 140 112 116 C 113 104 114 98 116 92 Z"
+              fill="url(#bfHind)" opacity="0.92"/>
+        <path d="M 124 104 C 148 96 172 106 174 124 C 175 140 162 150 146 148 C 130 146 122 134 123 118 C 123 112 123 108 124 104 Z"
+              fill="#fde0ea" opacity="0.6"/>
+        <g fill="#ffffff" opacity="0.85">
+          <ellipse cx="150" cy="116" rx="6" ry="3.3" transform="rotate(22 150 116)"/>
+          <ellipse cx="159" cy="128" rx="6" ry="3.3" transform="rotate(22 159 128)"/>
+          <ellipse cx="151" cy="140" rx="6" ry="3.3" transform="rotate(22 151 140)"/>
+        </g>
 
-      </div><!-- /.envelope-row -->
+        <!-- fore wing -->
+        <path d="M 78 116 C 58 66 96 20 140 16 C 176 14 172 78 132 104 C 114 116 94 118 78 116 Z"
+              fill="url(#bfFore)"/>
+        <path d="M 84 110 C 70 72 100 32 134 28 C 160 27 156 76 126 98 C 112 108 96 111 84 110 Z"
+              fill="#fbc4d6" opacity="0.5"/>
+        <g stroke="#e97ba0" stroke-width="1" fill="none" opacity="0.5" stroke-linecap="round">
+          <path d="M 82 112 C 92 78 112 44 138 22"/>
+          <path d="M 90 112 C 102 82 122 52 141 31"/>
+          <path d="M 98 112 C 110 86 130 60 147 41"/>
+        </g>
+        <g fill="none" stroke="#e86f97" stroke-width="2">
+          <circle cx="150" cy="52" r="6"/>
+          <circle cx="150" cy="68" r="5"/>
+          <circle cx="147" cy="82" r="4"/>
+          <circle cx="142" cy="94" r="3.2"/>
+          <circle cx="137" cy="103" r="2.6"/>
+        </g>
 
-      <div class="envelope-label-wrap">
-        <span class="envelope-label">Open Invitation</span>
-        <span class="envelope-hint" aria-hidden="true">
-          <span>tap to open</span>
-          <span class="arrow">↓</span>
-        </span>
-      </div>
+        <!-- body: short tapered abdomen + thorax + head -->
+        <path d="M 70 116 C 83 124 93 143 96 166 C 96.5 171 90.5 171.5 88 166.5 C 82 145 71 129 64 122 Z"
+              fill="#a8455c"/>
+        <path d="M 74 124 C 84 132 90 148 92 164" stroke="#8a3247" stroke-width="1" fill="none" opacity="0.5" stroke-linecap="round"/>
+        <ellipse cx="71" cy="119" rx="7" ry="9" fill="#9a3d52"/>
+        <circle cx="66" cy="113" r="4.6" fill="#8a3247"/>
+        <circle cx="64.6" cy="112" r="1.2" fill="#3f202b"/>
 
+        <!-- antennae + flower tips -->
+        <g stroke="#b05068" stroke-width="1.6" fill="none" stroke-linecap="round">
+          <path d="M 64 112 C 50 104 44 116 52 120 C 58 122 60 116 56 114"/>
+          <path d="M 64 110 C 46 96 36 110 46 116 C 53 119 56 110 50 108"/>
+        </g>
+        <g fill="#ef88aa">
+          <g transform="translate(56 113)">
+            <circle r="2.3"/><circle cx="-3" cy="0" r="1.7"/><circle cx="3" cy="0" r="1.7"/><circle cx="0" cy="-3" r="1.7"/><circle cx="0" cy="3" r="1.7"/>
+          </g>
+          <g transform="translate(47 108)">
+            <circle r="2.3"/><circle cx="-3" cy="0" r="1.7"/><circle cx="3" cy="0" r="1.7"/><circle cx="0" cy="-3" r="1.7"/><circle cx="0" cy="3" r="1.7"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+
+    <p class="tap-hint" id="tapHint">Tap the envelope to open</p>
+  </section>
+
+
+  <div class="floating-layer" aria-hidden="true">
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <div class="butterfly one">
+      <svg viewBox="0 0 64 54" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wingA1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f7c0d2"/>
+            <stop offset="60%" stop-color="#ec84a6"/>
+            <stop offset="100%" stop-color="#a489c7"/>
+          </linearGradient>
+        </defs>
+        <g>
+          <path d="M 32 27 Q 6 4 2 22 Q 0 38 18 40 Q 26 36 32 27 Z" fill="url(#wingA1)"/>
+          <path d="M 32 28 Q 12 46 6 36 Q 4 50 22 50 Q 28 44 32 32 Z" fill="#ec84a6"/>
+          <path d="M 32 27 Q 58 4 62 22 Q 64 38 46 40 Q 38 36 32 27 Z" fill="url(#wingA1)"/>
+          <path d="M 32 28 Q 52 46 58 36 Q 60 50 42 50 Q 36 44 32 32 Z" fill="#ec84a6"/>
+          <circle cx="14" cy="22" r="3" fill="#fff4f8" opacity="0.85"/>
+          <circle cx="50" cy="22" r="3" fill="#fff4f8" opacity="0.85"/>
+          <ellipse cx="32" cy="28" rx="2" ry="13" fill="#4a2a38"/>
+          <circle cx="32" cy="15" r="3" fill="#4a2a38"/>
+          <path d="M 32 14 Q 28 6 24 3" stroke="#4a2a38" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M 32 14 Q 36 6 40 3" stroke="#4a2a38" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <circle cx="24" cy="3" r="1.5" fill="#4a2a38"/>
+          <circle cx="40" cy="3" r="1.5" fill="#4a2a38"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="butterfly two">
+      <svg viewBox="0 0 64 54" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wingA2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d8c5ee"/>
+            <stop offset="60%" stop-color="#b89cd8"/>
+            <stop offset="100%" stop-color="#8ea9d4"/>
+          </linearGradient>
+        </defs>
+        <g>
+          <path d="M 32 27 Q 6 4 2 22 Q 0 38 18 40 Q 26 36 32 27 Z" fill="url(#wingA2)"/>
+          <path d="M 32 28 Q 12 46 6 36 Q 4 50 22 50 Q 28 44 32 32 Z" fill="#b89cd8"/>
+          <path d="M 32 27 Q 58 4 62 22 Q 64 38 46 40 Q 38 36 32 27 Z" fill="url(#wingA2)"/>
+          <path d="M 32 28 Q 52 46 58 36 Q 60 50 42 50 Q 36 44 32 32 Z" fill="#b89cd8"/>
+          <circle cx="14" cy="22" r="3" fill="#fff" opacity="0.85"/>
+          <circle cx="50" cy="22" r="3" fill="#fff" opacity="0.85"/>
+          <ellipse cx="32" cy="28" rx="2" ry="13" fill="#3a2b48"/>
+          <circle cx="32" cy="15" r="3" fill="#3a2b48"/>
+          <path d="M 32 14 Q 28 6 24 3" stroke="#3a2b48" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M 32 14 Q 36 6 40 3" stroke="#3a2b48" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <circle cx="24" cy="3" r="1.5" fill="#3a2b48"/>
+          <circle cx="40" cy="3" r="1.5" fill="#3a2b48"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="butterfly three">
+      <svg viewBox="0 0 64 54" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wingA3" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fde79a"/>
+            <stop offset="60%" stop-color="#f7c0d2"/>
+            <stop offset="100%" stop-color="#ec84a6"/>
+          </linearGradient>
+        </defs>
+        <g>
+          <path d="M 32 27 Q 6 4 2 22 Q 0 38 18 40 Q 26 36 32 27 Z" fill="url(#wingA3)"/>
+          <path d="M 32 28 Q 12 46 6 36 Q 4 50 22 50 Q 28 44 32 32 Z" fill="#f4a771"/>
+          <path d="M 32 27 Q 58 4 62 22 Q 64 38 46 40 Q 38 36 32 27 Z" fill="url(#wingA3)"/>
+          <path d="M 32 28 Q 52 46 58 36 Q 60 50 42 50 Q 36 44 32 32 Z" fill="#f4a771"/>
+          <circle cx="14" cy="22" r="3" fill="#fffaf0" opacity="0.85"/>
+          <circle cx="50" cy="22" r="3" fill="#fffaf0" opacity="0.85"/>
+          <ellipse cx="32" cy="28" rx="2" ry="13" fill="#5a3a28"/>
+          <circle cx="32" cy="15" r="3" fill="#5a3a28"/>
+          <path d="M 32 14 Q 28 6 24 3" stroke="#5a3a28" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M 32 14 Q 36 6 40 3" stroke="#5a3a28" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <circle cx="24" cy="3" r="1.5" fill="#5a3a28"/>
+          <circle cx="40" cy="3" r="1.5" fill="#5a3a28"/>
+        </g>
+      </svg>
     </div>
   </div>
 
-  <!-- =============================================
-       MAIN CONTENT
-  ============================================= -->
-  <div id="main-content">
+  <main class="page page-wrapper" id="invitationPage">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-card reveal visible">
+          <div class="eyebrow">✦ Fairy Flowers ✦</div>
+          <h1>
+            <span>Selavinne Capistrano’s</span>
+            1st Birthday & Dedication
+          </h1>
+          <p class="hero-subtitle">
+            A magical fairy flower celebration filled with love, blessings,
+            pastel blooms, fluttering butterflies, and sweet memories.
+          </p>
+          <div class="hero-actions">
+            <a href="#rsvp" class="btn btn-secondary">Send RSVP 🦋</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="floating-layer" aria-hidden="true">
-      <div class="sparkle"></div>
-      <div class="sparkle"></div>
-      <div class="sparkle"></div>
-      <div class="sparkle"></div>
-      <div class="sparkle"></div>
-      <div class="butterfly one"><span></span></div>
-      <div class="butterfly two"><span></span></div>
-      <div class="butterfly three"><span></span></div>
-    </div>
+    <section class="section" id="invitation">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="script">You are invited</span>
+          <h2>Event Details</h2>
+          <p>
+            Join us for Selavinne Capistrano’s birthday and dedication celebration.
+            Please update the placeholders below with the final event details.
+          </p>
+        </div>
 
-    <main class="page">
+        <div class="details-grid">
+          <article class="detail-card reveal">
+            <div class="detail-icon">🌸</div>
+            <h3>Date</h3>
+            <p>October 17, 2026</p>
+          </article>
 
-      <section class="hero" id="invitation">
-        <div class="container">
-          <div class="hero-card reveal visible">
-            <div class="eyebrow">✦ Fairy Flowers ✦</div>
-            <h1>
-              <span>Apple Garcia's</span>
-              1st Birthday &amp; Dedication
-            </h1>
-            <p class="hero-subtitle">
-              A magical fairy flower celebration filled with love, blessings,
-              pastel blooms, fluttering butterflies, and sweet memories.
+          <article class="detail-card reveal">
+            <div class="detail-icon">🕊️</div>
+            <h3>Time</h3>
+            <p>10:00 AM</p>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="detail-icon">🏡</div>
+            <h3>Venue</h3>
+            <p>San Pablo MPC Pavilion</p>
+          </article>
+
+          <article class="detail-card reveal">
+            <div class="detail-icon">🦋</div>
+            <h3>Dress Code</h3>
+            <p>Pastel — except yellow</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="script">Getting There</span>
+          <h2>Venue Location</h2>
+          <p>San Pablo MPC Pavilion — RRWW+P35, 346 Calle Bonifacio, Malolos, Bulacan</p>
+        </div>
+
+        <div class="map-card reveal">
+          <iframe
+            src="https://www.google.com/maps?q=RRWW%2BP35,+346+Calle+Bonifacio,+Malolos,+Bulacan&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+            title="Map to San Pablo MPC Pavilion"></iframe>
+          <p class="map-address">RRWW+P35, 346 Calle Bonifacio, Malolos, Bulacan</p>
+          <a
+            class="btn btn-primary"
+            href="https://www.google.com/maps/dir/?api=1&destination=RRWW%2BP35,+346+Calle+Bonifacio,+Malolos,+Bulacan"
+            target="_blank"
+            rel="noopener">
+            Get Directions 📍
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="story-wrap">
+          <div class="fairy-panel reveal" aria-hidden="true">
+            <div class="bloom-scene">
+              <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="bgGlow" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#fff4fa"/>
+                    <stop offset="55%" stop-color="#f7eafc"/>
+                    <stop offset="100%" stop-color="#e8f3e1"/>
+                  </radialGradient>
+                  <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f7c0d2"/>
+                    <stop offset="55%" stop-color="#ec84a6"/>
+                    <stop offset="100%" stop-color="#a489c7"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="160" cy="160" r="148" fill="url(#bgGlow)"/>
+
+                <!-- bottom flower wreath -->
+                <g>
+                  <circle cx="80" cy="240" r="22" fill="#f4a771"/>
+                  <circle cx="80" cy="240" r="12" fill="#e07f4d"/>
+                  <circle cx="80" cy="240" r="5" fill="#a14b22"/>
+
+                  <circle cx="150" cy="265" r="18" fill="#f7c0d2"/>
+                  <circle cx="150" cy="265" r="10" fill="#ec84a6"/>
+
+                  <g>
+                    <circle cx="220" cy="245" r="14" fill="#fde79a"/>
+                    <circle cx="206" cy="240" r="10" fill="#fde79a"/>
+                    <circle cx="234" cy="240" r="10" fill="#fde79a"/>
+                    <circle cx="220" cy="232" r="10" fill="#fde79a"/>
+                    <circle cx="220" cy="245" r="5" fill="#f5b56a"/>
+                  </g>
+
+                  <!-- leaves -->
+                  <path d="M 50 250 Q 30 240 26 218 Q 46 230 50 250 Z" fill="#a0c98f"/>
+                  <path d="M 260 250 Q 282 240 286 218 Q 266 230 260 250 Z" fill="#8fbc7e"/>
+                  <path d="M 110 270 Q 92 260 86 244 Q 104 252 110 270 Z" fill="#b8d4a8"/>
+                  <path d="M 195 268 Q 214 260 220 244 Q 200 252 195 268 Z" fill="#b8d4a8"/>
+                </g>
+
+                <!-- modern butterfly centerpiece -->
+                <g transform="translate(160 140)">
+                  <g class="float-butterfly">
+                    <!-- left wings -->
+                    <path d="M 0 0 Q -56 -42 -68 -12 Q -72 22 -44 28 Q -18 26 0 0 Z" fill="url(#wingGrad)" opacity="0.92"/>
+                    <path d="M 0 4 Q -42 38 -56 22 Q -60 50 -36 56 Q -16 50 0 26 Z" fill="#ec84a6" opacity="0.88"/>
+                    <!-- right wings -->
+                    <path d="M 0 0 Q 56 -42 68 -12 Q 72 22 44 28 Q 18 26 0 0 Z" fill="url(#wingGrad)" opacity="0.92"/>
+                    <path d="M 0 4 Q 42 38 56 22 Q 60 50 36 56 Q 16 50 0 26 Z" fill="#ec84a6" opacity="0.88"/>
+
+                    <!-- wing accents -->
+                    <circle cx="-32" cy="-8" r="5" fill="#fff5f9" opacity="0.85"/>
+                    <circle cx="32" cy="-8" r="5" fill="#fff5f9" opacity="0.85"/>
+                    <circle cx="-28" cy="36" r="3" fill="#fff5f9" opacity="0.7"/>
+                    <circle cx="28" cy="36" r="3" fill="#fff5f9" opacity="0.7"/>
+
+                    <!-- body -->
+                    <ellipse cx="0" cy="14" rx="3.2" ry="20" fill="#4a2a38"/>
+                    <!-- head -->
+                    <circle cx="0" cy="-8" r="4" fill="#4a2a38"/>
+                    <!-- antennae -->
+                    <path d="M 0 -10 Q -6 -22 -10 -28" stroke="#4a2a38" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                    <path d="M 0 -10 Q 6 -22 10 -28" stroke="#4a2a38" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                    <circle cx="-10" cy="-28" r="2" fill="#4a2a38"/>
+                    <circle cx="10" cy="-28" r="2" fill="#4a2a38"/>
+                  </g>
+                </g>
+
+                <!-- floating petals -->
+                <g class="float-petal">
+                  <circle cx="60" cy="90" r="4" fill="#f7c0d2" opacity="0.85"/>
+                  <circle cx="265" cy="80" r="3" fill="#c9b3e6" opacity="0.85"/>
+                  <circle cx="245" cy="130" r="3" fill="#fde79a" opacity="0.9"/>
+                  <circle cx="55" cy="160" r="3" fill="#b3c8e8" opacity="0.85"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="message-card reveal">
+            <h3>A little fairy turns one</h3>
+            <p>
+              With grateful hearts, we invite our beloved family and friends to
+              celebrate Selavinne Capistrano’s first beautiful year of life and her
+              special dedication day.
             </p>
-            <div class="hero-actions">
-              <a href="#event-details" class="btn btn-primary">View Event Details ✨</a>
-              <a href="#rsvp" class="btn btn-secondary">Send RSVP 🦋</a>
+            <p>
+              May this day be filled with tender prayers, joyful laughter,
+              blooming flowers, and magical moments as we give thanks for the
+              precious blessing that Selavinne is to our family.
+            </p>
+            <div class="blessing-note">🌷 Birthday and Dedication Celebration</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="photo">
+      <div class="container">
+        <div class="photo-section-inner">
+          <div class="photo-card reveal">
+            <div class="flower-corner top-left">🌸</div>
+            <div class="flower-corner bottom-right">🌼</div>
+
+            <div class="photo-frame">
+              <div class="photo-placeholder">
+                <span class="camera">📷</span>
+                <strong>Selavinne Capistrano</strong>
+                <span>Add her lovely photo here</span>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section class="section" id="event-details">
-        <div class="container">
-          <div class="section-title reveal">
-            <span class="script">You are invited</span>
-            <h2>Event Details</h2>
-            <p>Join us for Apple Garcia's birthday and dedication celebration. We look forward to sharing this magical day with you.</p>
-          </div>
-          <div class="details-grid">
-            <article class="detail-card reveal">
-              <div class="detail-icon">🌸</div>
-              <h3>Date</h3>
-              <p>October 17, 2026<br>Saturday</p>
-            </article>
-            <article class="detail-card reveal">
-              <div class="detail-icon">🕊️</div>
-              <h3>Time</h3>
-              <p>9:00 AM</p>
-            </article>
-            <article class="detail-card reveal">
-              <div class="detail-icon">🏡</div>
-              <h3>Venue</h3>
-              <p>San Pablo MPC</p>
-            </article>
-            <article class="detail-card reveal">
-              <div class="detail-icon">🧚‍♀️</div>
-              <h3>Dress Code</h3>
-              <p>Pastel, fairy, or floral</p>
-            </article>
+          <div class="photo-copy reveal">
+            <h3>Sweet as a flower</h3>
+            <p>
+              This little photo garden is made for Selavinne’s precious portrait.
+              Replace the placeholder with her favorite picture to make the
+              invitation even more personal, warm, and unforgettable.
+            </p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="about">
-        <div class="container">
-          <div class="story-wrap">
-            <div class="fairy-panel reveal" aria-hidden="true"><div class="fairy-circle"></div></div>
-            <div class="message-card reveal">
-              <h3>A little fairy turns one</h3>
-              <p>With grateful hearts, we invite our beloved family and friends to celebrate Apple Garcia's first beautiful year of life and her special dedication day.</p>
-              <p>May this day be filled with tender prayers, joyful laughter, blooming flowers, and magical moments as we give thanks for the precious blessing that Apple is to our family.</p>
-              <div class="blessing-note">🌷 Birthday and Dedication Celebration</div>
+    <section class="section" id="countdown">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="script">Counting down to magic</span>
+          <h2>Countdown Timer</h2>
+          <p>
+            The celebration is almost here. Update the event date in the
+            JavaScript section to match Selavinne’s special day.
+          </p>
+        </div>
+
+        <div class="countdown-card reveal">
+          <div class="countdown-grid" aria-live="polite">
+            <div class="time-box">
+              <div>
+                <strong id="days">00</strong>
+                <span>Days</span>
+              </div>
+            </div>
+
+            <div class="time-box">
+              <div>
+                <strong id="hours">00</strong>
+                <span>Hours</span>
+              </div>
+            </div>
+
+            <div class="time-box">
+              <div>
+                <strong id="minutes">00</strong>
+                <span>Minutes</span>
+              </div>
+            </div>
+
+            <div class="time-box">
+              <div>
+                <strong id="seconds">00</strong>
+                <span>Seconds</span>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section class="section" id="photo">
-        <div class="container">
-          <div class="photo-section-inner">
-            <div class="photo-card reveal">
-              <div class="flower-corner top-left">🌸</div>
-              <div class="flower-corner bottom-right">🌼</div>
-              <div class="photo-frame">
-                <div class="photo-placeholder">
-                  <span class="camera">📷</span>
-                  <strong>Apple Garcia</strong>
-                  <span>Add her lovely photo here</span>
+          <p class="countdown-note" id="countdownNote">
+            ✨ A fairy flower celebration is blooming soon ✨
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rsvp">
+      <div class="container">
+        <div class="rsvp-wrap">
+          <div class="rsvp-intro reveal">
+            <h3>Kindly RSVP</h3>
+            <p>
+              We would be delighted to celebrate this magical milestone with
+              you. Please send your response and a sweet message for Selavinne.
+            </p>
+          </div>
+
+          <form class="rsvp-card reveal" id="rsvpForm">
+            <div class="form-group">
+              <label>Guest name(s)</label>
+              <div id="guestList">
+                <div class="guest-row">
+                  <input type="text" class="guest-name-input" placeholder="Full name" required />
                 </div>
               </div>
+              <button type="button" class="add-guest-btn" id="addGuestBtn">+ Add another guest</button>
             </div>
-            <div class="photo-copy reveal">
-              <h3>Sweet as a flower</h3>
-              <p>This little photo garden is made for Apple's precious portrait. Replace the placeholder with her favorite picture to make the invitation even more personal, warm, and unforgettable.</p>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write a sweet message for Selavinne Capistrano"></textarea>
             </div>
-          </div>
+
+            <div class="submit-row">
+              <button class="btn btn-primary" type="submit">Submit RSVP 🌷</button>
+              <span class="form-message" id="formMessage">Thank you for your RSVP!</span>
+            </div>
+          </form>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="countdown">
-        <div class="container">
-          <div class="section-title reveal">
-            <span class="script">Counting down to magic</span>
-            <h2>Countdown Timer</h2>
-            <p>The celebration is almost here — October 17, 2026 at 9:00 AM.</p>
-          </div>
-          <div class="countdown-card reveal">
-            <div class="countdown-grid" aria-live="polite">
-              <div class="time-box"><div><strong id="days">00</strong><span>Days</span></div></div>
-              <div class="time-box"><div><strong id="hours">00</strong><span>Hours</span></div></div>
-              <div class="time-box"><div><strong id="minutes">00</strong><span>Minutes</span></div></div>
-              <div class="time-box"><div><strong id="seconds">00</strong><span>Seconds</span></div></div>
-            </div>
-            <p class="countdown-note" id="countdownNote">✨ A fairy flower celebration is blooming soon ✨</p>
-          </div>
-        </div>
-      </section>
+    <footer class="footer">
+      <p>With love, Selavinne Capistrano’s Family</p>
+      <div class="footer-decor" aria-hidden="true">✿ ✧ 🦋 ✧ ✿</div>
+    </footer>
+  </main>
 
-      <section class="section" id="rsvp">
-        <div class="container">
-          <div class="rsvp-wrap">
-            <div class="rsvp-intro reveal">
-              <h3>Kindly RSVP</h3>
-              <p>We would be delighted to celebrate this magical milestone with you. Please send your response and a sweet message for Apple.</p>
-            </div>
-            <form class="rsvp-card reveal" id="rsvpForm">
-              <div class="form-group">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" placeholder="Your full name" required />
-              </div>
-              <div class="form-group">
-                <label for="guests">Number of guests</label>
-                <input id="guests" name="guests" type="number" min="1" placeholder="Example: 2" required />
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" placeholder="Write a sweet message for Apple Garcia"></textarea>
-              </div>
-              <div class="submit-row">
-                <button class="btn btn-primary" type="submit">Submit RSVP 🌷</button>
-                <span class="form-message" id="formMessage"></span>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
+  <audio id="bgMusic" src="alex-morgan-gentle-baby-sleep-lullaby-dream-530944.mp3" loop preload="auto"></audio>
 
-      <footer class="footer">
-        <p>With love, Apple Garcia's Family</p>
-        <div class="footer-decor" aria-hidden="true">✿ ✧ 🦋 ✧ ✿</div>
-      </footer>
-
-    </main>
-  </div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Mute background music" aria-pressed="false">
+    <span class="music-icon" aria-hidden="true">♪</span>
+  </button>
 
   <script>
-    const landing     = document.getElementById("landing");
-    const mainContent = document.getElementById("main-content");
-    const openBtn     = document.getElementById("openInvitation");
+    /* =========== TAP-TO-OPEN LANDING =========== */
+    const landingScreen = document.getElementById("landingScreen");
+    let invitationOpened = false;
 
-    openBtn.addEventListener("click", function () {
-      landing.classList.add("hide");
-      setTimeout(function () {
-        landing.style.display = "none";
-        document.body.classList.add("unlocked");
-        mainContent.classList.add("revealed");
-        window.scrollTo({ top: 0, behavior: "instant" });
-        initReveal();
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-      }, 850);
-    });
+    function openInvitation() {
+      if (invitationOpened) return;
+      invitationOpened = true;
 
-    function initReveal() {
-      const els = document.querySelectorAll(".reveal:not(.visible)");
-      const obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.16 });
-      els.forEach(function (el) { obs.observe(el); });
+      // Play the envelope lift + butterfly fly-off, then reveal the contents
+      landingScreen.classList.add("opening");
+
+      setTimeout(() => {
+        document.body.classList.add("invitation-open");
+        document.body.classList.remove("locked");
+      }, 650);
+
+      // After landing fully fades, scroll to the very top of the page
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 1500);
+
+      bgMusic.volume = 0.55;
+      bgMusic.play().catch(() => {});
     }
 
-    const EVENT_DATE = "2026-10-17T09:00:00+08:00";
-    const cdEls = {
-      days:    document.getElementById("days"),
-      hours:   document.getElementById("hours"),
+    /* =========== BACKGROUND MUSIC TOGGLE =========== */
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+
+    if (musicToggle) {
+      musicToggle.addEventListener("click", () => {
+        const muted = bgMusic.muted = !bgMusic.muted;
+        musicToggle.classList.toggle("muted", muted);
+        musicToggle.setAttribute("aria-pressed", String(muted));
+        musicToggle.setAttribute("aria-label", muted ? "Unmute background music" : "Mute background music");
+        musicToggle.querySelector(".music-icon").textContent = muted ? "🔇" : "♪";
+      });
+    }
+
+    if (landingScreen) {
+      landingScreen.addEventListener("click", openInvitation);
+      landingScreen.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openInvitation();
+        }
+      });
+    }
+
+    /*
+      Update this date and time for the real event.
+      Format: YYYY-MM-DDTHH:MM:SS+TIMEZONE
+      Example for the Philippines: 2026-12-14T15:00:00+08:00
+    */
+    const EVENT_DATE = "2026-10-17T10:00:00+08:00";
+
+    const countdownElements = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
       minutes: document.getElementById("minutes"),
       seconds: document.getElementById("seconds"),
-      note:    document.getElementById("countdownNote")
+      note: document.getElementById("countdownNote")
     };
 
-    function pad(n) { return String(n).padStart(2, "0"); }
+    function padNumber(number) {
+      return String(number).padStart(2, "0");
+    }
 
     function updateCountdown() {
       const eventTime = new Date(EVENT_DATE).getTime();
-      const dist = eventTime - Date.now();
-      if (isNaN(eventTime)) { cdEls.note.textContent = "Please set a valid event date."; return; }
-      if (dist <= 0) {
-        ["days","hours","minutes","seconds"].forEach(function(k){ cdEls[k].textContent = "00"; });
-        cdEls.note.textContent = "Today is Apple Garcia's magical celebration! ✨";
+      const now = new Date().getTime();
+      const distance = eventTime - now;
+
+      if (Number.isNaN(eventTime)) {
+        countdownElements.note.textContent = "Please set a valid event date in the JavaScript section.";
         return;
       }
-      cdEls.days.textContent    = pad(Math.floor(dist / 86400000));
-      cdEls.hours.textContent   = pad(Math.floor((dist / 3600000)  % 24));
-      cdEls.minutes.textContent = pad(Math.floor((dist / 60000)    % 60));
-      cdEls.seconds.textContent = pad(Math.floor((dist / 1000)     % 60));
+
+      if (distance <= 0) {
+        countdownElements.days.textContent = "00";
+        countdownElements.hours.textContent = "00";
+        countdownElements.minutes.textContent = "00";
+        countdownElements.seconds.textContent = "00";
+        countdownElements.note.textContent = "Today is Selavinne Capistrano’s magical celebration! ✨";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      countdownElements.days.textContent = padNumber(days);
+      countdownElements.hours.textContent = padNumber(hours);
+      countdownElements.minutes.textContent = padNumber(minutes);
+      countdownElements.seconds.textContent = padNumber(seconds);
     }
 
-    document.getElementById("rsvpForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const name   = document.getElementById("name").value.trim();
-      const guests = document.getElementById("guests").value.trim();
-      const msg    = document.getElementById("formMessage");
-      if (!name || !guests) {
-        msg.textContent = "Please complete your name and guest count.";
-        msg.classList.add("show");
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.16
+      }
+    );
+
+    revealElements.forEach(element => revealObserver.observe(element));
+
+    /*
+      GOOGLE SHEETS INTEGRATION
+      ─────────────────────────
+      1. Go to your Google Sheet → Extensions → Apps Script
+      2. Paste the Apps Script code below into the editor, save, and deploy as a Web App
+         (Execute as: Me  |  Who has access: Anyone)
+      3. Copy the Web App URL and paste it as the value of APPS_SCRIPT_URL below.
+
+      ── Apps Script code to paste ──────────────────────────────────────────────────
+      const SHEET_NAME = "Sheet1"; // change to your tab name if different
+
+      function doPost(e) {
+        const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+        const data = JSON.parse(e.postData.contents);
+        sheet.appendRow([
+          new Date().toLocaleString("en-PH", { timeZone: "Asia/Manila" }),
+          data.names,
+          data.guests,
+          data.message || ""
+        ]);
+        return ContentService
+          .createTextOutput(JSON.stringify({ result: "success" }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+      ────────────────────────────────────────────────────────────────────────────────
+    */
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyr0n5d2jaKGEggXpvVbT406j_KCpdnrAJsSdf9s8o2m-S-uy3jYB4EDXt6cbq7Fegy/exec";
+
+    /* =========== DYNAMIC GUEST NAME ROWS =========== */
+    const guestList = document.getElementById("guestList");
+    const addGuestBtn = document.getElementById("addGuestBtn");
+
+    function createGuestRow() {
+      const row = document.createElement("div");
+      row.className = "guest-row";
+      row.innerHTML = `
+        <input type="text" class="guest-name-input" placeholder="Full name" required />
+        <button type="button" class="guest-remove-btn" aria-label="Remove guest">✕</button>
+      `;
+      row.querySelector(".guest-remove-btn").addEventListener("click", () => {
+        row.remove();
+      });
+      return row;
+    }
+
+    addGuestBtn.addEventListener("click", () => {
+      guestList.appendChild(createGuestRow());
+    });
+
+    const rsvpForm = document.getElementById("rsvpForm");
+    const formMessage = document.getElementById("formMessage");
+
+    rsvpForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const names = Array.from(document.querySelectorAll(".guest-name-input"))
+        .map(input => input.value.trim())
+        .filter(Boolean);
+      const message = document.getElementById("message").value.trim();
+      const guests = names.length;
+
+      if (!guests) {
+        formMessage.textContent = "Please add at least one guest name.";
+        formMessage.classList.add("show");
         return;
       }
-      msg.textContent = "Thank you, " + name + "! Your RSVP for " + guests + " guest(s) has been noted. 🌸";
-      msg.classList.add("show");
-      this.reset();
-      setTimeout(function () { msg.classList.remove("show"); }, 6000);
+
+      const submitBtn = rsvpForm.querySelector("button[type='submit']");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ names: names.join(", "), guests, message })
+        });
+        formMessage.textContent = `Thank you, ${names[0]}! Your RSVP for ${guests} guest(s) has been received. 🌷`;
+      } catch {
+        formMessage.textContent = "Something went wrong. Please try again or message us directly.";
+      }
+
+      formMessage.classList.add("show");
+      rsvpForm.reset();
+
+      // reset guest list back to a single empty row
+      guestList.innerHTML = `
+        <div class="guest-row">
+          <input type="text" class="guest-name-input" placeholder="Full name" required />
+        </div>
+      `;
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit RSVP 🌷";
+
+      setTimeout(() => {
+        formMessage.classList.remove("show");
+      }, 7000);
     });
   </script>
 </body>

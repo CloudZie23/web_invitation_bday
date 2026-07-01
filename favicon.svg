@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wingLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7c0d2"/>
+      <stop offset="1" stop-color="#c96b91"/>
+    </linearGradient>
+    <linearGradient id="wingRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ded2ff"/>
+      <stop offset="1" stop-color="#a987d8"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M 32 27 Q 6 4 2 22 Q 0 38 18 40 Q 26 36 32 27 Z" fill="url(#wingLeft)"/>
+  <path d="M 32 28 Q 12 46 6 36 Q 4 50 22 50 Q 28 44 32 32 Z" fill="url(#wingLeft)" opacity="0.92"/>
+
+  <path d="M 32 27 Q 58 4 62 22 Q 64 38 46 40 Q 38 36 32 27 Z" fill="url(#wingRight)"/>
+  <path d="M 32 28 Q 52 46 58 36 Q 60 50 42 50 Q 36 44 32 32 Z" fill="url(#wingRight)" opacity="0.92"/>
+
+  <circle cx="14" cy="22" r="3" fill="#fff4f8" opacity="0.85"/>
+  <circle cx="50" cy="22" r="3" fill="#fff4f8" opacity="0.85"/>
+
+  <ellipse cx="32" cy="28" rx="2.2" ry="14" fill="#6d5278"/>
+  <circle cx="32" cy="15" r="3" fill="#6d5278"/>
+  <path d="M 32 13 Q 28 5 24 2" stroke="#6d5278" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <path d="M 32 13 Q 36 5 40 2" stroke="#6d5278" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg>
